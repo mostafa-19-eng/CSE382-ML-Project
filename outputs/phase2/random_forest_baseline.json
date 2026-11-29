@@ -1,0 +1,55 @@
+{
+  "experiment": "Random Forest Regressor - baseline (untuned)",
+  "task": "Predict ADR at booking creation",
+  "dataset": "data/H2_cleaned_deduplicated.csv",
+  "dataset_sha256": "8822dad045ee42f404534c0531656d52e53eeea654552a24df50a66d975226da",
+  "rows": {
+    "total": 52145,
+    "training": 33415,
+    "validation": 8333,
+    "reserved_final_test_not_evaluated": 10397
+  },
+  "split_method": "Two-stage GroupShuffleSplit on ADR input-feature hashes",
+  "random_seed": 42,
+  "final_test_evaluated": false,
+  "input_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "preprocessing": "Person C Milestone 1: train-only imputation, encoding, month transform and scaling",
+  "model_parameters": {
+    "n_estimators": 100,
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "random_state": 42,
+    "n_jobs": 2
+  },
+  "validation_metrics": {
+    "MAE": 10.5051,
+    "MSE": 296.5005,
+    "RMSE": 17.2192,
+    "R2": 0.8105
+  },
+  "training_seconds": 134.93,
+  "prediction_seconds": 0.32,
+  "note": "Preliminary baseline; keep final test untouched until model selection is finished."
+}

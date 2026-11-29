@@ -1,13 +1,3 @@
-"""CSE382 Milestone 1: reproducible, untuned ADR regression baseline (Person C).
-
-Run from the project root:
-    python3 -m src.regressionbaseline
-
-The held-out final test portion is NEVER evaluated here. This experiment uses a
-conservative booking-creation feature set and prevents identical feature
-vectors from appearing across train/validation/test splits. Feature and cleaning
-decisions should be confirmed by the team before reporting as final.
-"""
 
 import json
 from pathlib import Path
@@ -22,8 +12,7 @@ from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
-# Use Person B's existing month transformer, keeping the rest of Person B's
-# preprocessing approach while selecting a different (leakage-safe) ADR feature list.
+
 from src.preprocessing import encode_month
 
 TARGET = 'ADR'

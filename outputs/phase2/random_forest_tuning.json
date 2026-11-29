@@ -1,0 +1,89 @@
+{
+  "experiment": "Random Forest Regressor - hyperparameter tuned",
+  "task": "Predict ADR at booking creation",
+  "dataset": "data/H2_cleaned_deduplicated.csv",
+  "dataset_sha256": "8822dad045ee42f404534c0531656d52e53eeea654552a24df50a66d975226da",
+  "rows": {
+    "total": 52145,
+    "training": 33415,
+    "validation": 8333,
+    "reserved_final_test_not_evaluated": 10397
+  },
+  "split_method": "Two-stage GroupShuffleSplit on ADR input-feature hashes",
+  "random_seed": 42,
+  "final_test_evaluated": false,
+  "input_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "preprocessing": "Person C Milestone 1: training-fold-only imputation, encoding, month transform and scaling",
+  "search": {
+    "method": "RandomizedSearchCV",
+    "cv": "GroupKFold",
+    "cv_folds": 3,
+    "n_iter": 8,
+    "scoring": "neg_mean_absolute_error",
+    "search_space": {
+      "regressor__n_estimators": [
+        60,
+        100,
+        150
+      ],
+      "regressor__max_depth": [
+        12,
+        20,
+        null
+      ],
+      "regressor__min_samples_split": [
+        2,
+        5,
+        10
+      ],
+      "regressor__min_samples_leaf": [
+        1,
+        2,
+        4
+      ],
+      "regressor__max_features": [
+        0.5,
+        1.0
+      ]
+    },
+    "best_params": {
+      "regressor__n_estimators": 100,
+      "regressor__min_samples_split": 2,
+      "regressor__min_samples_leaf": 1,
+      "regressor__max_features": 0.5,
+      "regressor__max_depth": null
+    },
+    "best_cv_MAE": 10.998,
+    "best_cv_MAE_std_across_folds": 0.0731
+  },
+  "validation_metrics": {
+    "MAE": 10.3037,
+    "MSE": 278.665,
+    "RMSE": 16.6933,
+    "R2": 0.8219
+  },
+  "tuning_and_refit_seconds": 947.06,
+  "validation_prediction_seconds": 0.26,
+  "note": "Choose hyperparameters by training-only grouped CV. The reserved final test is never evaluated here."
+}
