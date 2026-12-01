@@ -1,0 +1,187 @@
+{
+  "experiment": "HistGradientBoosting Regressor - hyperparameter tuned",
+  "task": "Predict ADR at booking creation",
+  "dataset": "data/H2_cleaned_deduplicated.csv",
+  "dataset_sha256": "a84cf0b68eb11ea0d9ad0abb2f000e645cd7c855fdf8918b3c434bef7f8eaf9a",
+  "rows": {
+    "total": 52145,
+    "training": 33415,
+    "validation": 8333,
+    "reserved_final_test_not_evaluated": 10397
+  },
+  "split_method": "Two-stage GroupShuffleSplit on ADR input-feature hashes",
+  "random_seed": 42,
+  "final_test_evaluated": false,
+  "input_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "sklearn_version": "1.9.1",
+  "preprocessing": "Person C Milestone 1: training-fold-only imputation, encoding, month transformation and scaling; sparse-to-dense conversion",
+  "search": {
+    "method": "RandomizedSearchCV",
+    "cv": "GroupKFold",
+    "cv_folds": 3,
+    "n_iter": 24,
+    "selection_metric": "MAE (minimize)",
+    "scoring": {
+      "MAE": "neg_mean_absolute_error",
+      "RMSE": "neg_root_mean_squared_error",
+      "R2": "r2"
+    },
+    "search_space": {
+      "regressor__max_iter": [
+        100,
+        200,
+        300,
+        500
+      ],
+      "regressor__learning_rate": [
+        0.03,
+        0.05,
+        0.1,
+        0.15
+      ],
+      "regressor__max_leaf_nodes": [
+        15,
+        31,
+        63,
+        100
+      ],
+      "regressor__max_depth": [
+        null,
+        8,
+        12
+      ],
+      "regressor__min_samples_leaf": [
+        10,
+        20,
+        40
+      ],
+      "regressor__l2_regularization": [
+        0.0,
+        0.1,
+        1.0
+      ]
+    },
+    "best_params": {
+      "regressor__min_samples_leaf": 40,
+      "regressor__max_leaf_nodes": 63,
+      "regressor__max_iter": 500,
+      "regressor__max_depth": null,
+      "regressor__learning_rate": 0.05,
+      "regressor__l2_regularization": 0.1
+    },
+    "best_cv_MAE": 11.3116,
+    "best_cv_MAE_std_across_folds": 0.0863,
+    "best_cv_RMSE": 17.4073,
+    "best_cv_R2": 0.8058,
+    "top_five_candidates_by_cv_MAE": [
+      {
+        "cv_rank": 1,
+        "params": {
+          "regressor__min_samples_leaf": 40,
+          "regressor__max_leaf_nodes": 63,
+          "regressor__max_iter": 500,
+          "regressor__max_depth": null,
+          "regressor__learning_rate": 0.05,
+          "regressor__l2_regularization": 0.1
+        },
+        "cv_MAE": 11.3116,
+        "cv_RMSE": 17.4073
+      },
+      {
+        "cv_rank": 2,
+        "params": {
+          "regressor__min_samples_leaf": 40,
+          "regressor__max_leaf_nodes": 63,
+          "regressor__max_iter": 500,
+          "regressor__max_depth": null,
+          "regressor__learning_rate": 0.05,
+          "regressor__l2_regularization": 1.0
+        },
+        "cv_MAE": 11.3725,
+        "cv_RMSE": 17.4666
+      },
+      {
+        "cv_rank": 3,
+        "params": {
+          "regressor__min_samples_leaf": 20,
+          "regressor__max_leaf_nodes": 100,
+          "regressor__max_iter": 100,
+          "regressor__max_depth": null,
+          "regressor__learning_rate": 0.1,
+          "regressor__l2_regularization": 0.0
+        },
+        "cv_MAE": 11.4059,
+        "cv_RMSE": 17.5764
+      },
+      {
+        "cv_rank": 4,
+        "params": {
+          "regressor__min_samples_leaf": 40,
+          "regressor__max_leaf_nodes": 63,
+          "regressor__max_iter": 200,
+          "regressor__max_depth": 12,
+          "regressor__learning_rate": 0.15,
+          "regressor__l2_regularization": 0.0
+        },
+        "cv_MAE": 11.4637,
+        "cv_RMSE": 17.555
+      },
+      {
+        "cv_rank": 5,
+        "params": {
+          "regressor__min_samples_leaf": 40,
+          "regressor__max_leaf_nodes": 31,
+          "regressor__max_iter": 500,
+          "regressor__max_depth": null,
+          "regressor__learning_rate": 0.1,
+          "regressor__l2_regularization": 1.0
+        },
+        "cv_MAE": 11.5305,
+        "cv_RMSE": 17.5187
+      }
+    ],
+    "best_model_n_iter": 500
+  },
+  "validation_metrics": {
+    "MAE": 10.8546,
+    "MSE": 276.4667,
+    "RMSE": 16.6273,
+    "R2": 0.8233
+  },
+  "tuning_and_refit_seconds": 203.74,
+  "validation_prediction_seconds": 0.14,
+  "note": "Grouped CV selects hyperparameters on training only; validation is scored after selection. Final test remains untouched.",
+  "baseline_validation_metrics": {
+    "MAE": 11.963,
+    "MSE": 310.8339,
+    "RMSE": 17.6305,
+    "R2": 0.8013
+  },
+  "delta_vs_baseline_validation": {
+    "MAE": -1.1084,
+    "MSE": -34.3672,
+    "RMSE": -1.0032,
+    "R2": 0.022
+  }
+}
