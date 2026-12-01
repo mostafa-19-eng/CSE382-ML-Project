@@ -1,0 +1,54 @@
+{
+  "experiment": "XGBoost Regressor - baseline (untuned)",
+  "task": "Predict ADR at booking creation",
+  "dataset": "data/H2_cleaned_deduplicated.csv",
+  "dataset_sha256": "8822dad045ee42f404534c0531656d52e53eeea654552a24df50a66d975226da",
+  "rows": {
+    "total": 52145,
+    "training": 33415,
+    "validation": 8333,
+    "reserved_final_test_not_evaluated": 10397
+  },
+  "split_method": "Two-stage GroupShuffleSplit on ADR input-feature hashes",
+  "random_seed": 42,
+  "final_test_evaluated": false,
+  "input_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "preprocessing": "Person C Milestone 1: train-only imputation, encoding, month transform and scaling",
+  "xgboost_version": "2.1.4",
+  "model_parameters": {
+    "objective": "reg:squarederror",
+    "random_state": 42,
+    "n_jobs": 2,
+    "remaining_parameters": "XGBoost defaults"
+  },
+  "validation_metrics": {
+    "MAE": 11.6529,
+    "MSE": 300.108,
+    "RMSE": 17.3236,
+    "R2": 0.8082
+  },
+  "training_seconds": 0.45,
+  "prediction_seconds": 0.07,
+  "note": "Preliminary baseline; keep final test untouched until model selection is finished."
+}
