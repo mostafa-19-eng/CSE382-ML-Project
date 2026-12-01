@@ -1,18 +1,3 @@
-"""CSE382 / Milestone 2 / Person C: XGBoost hyperparameter tuning.
-
-Run from the Git repository root (with .venv activated):
-    python -m src.xgboost_tuning
-
-Matches the XGBoost and Random Forest baselines:
-* Same cleaned/deduplicated H2 data, same 20 ADR input features.
-* Same group-aware train/validation/reserved-test partition.
-* All preprocessing and hyperparameter selection run on training rows only.
-* The final test is NEVER loaded as a modeling partition or scored here.
-
-This file deliberately includes the complete data splitting function so the
-experiment can be read and explained independently during the project viva.
-"""
-
 import hashlib
 import json
 from pathlib import Path
@@ -41,6 +26,7 @@ BASELINE_RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "xgboost_baseline.
 # Candidate values, NOT already-known best hyperparameters.
 # Keep the search broad enough to test different learning-rate/tree-count
 # combinations, depth, and data/feature sampling choices.
+
 PARAM_DISTRIBUTIONS = {
     "regressor__n_estimators": [150, 250, 400, 600],
     "regressor__max_depth": [3, 5, 7, 9],
@@ -52,8 +38,10 @@ PARAM_DISTRIBUTIONS = {
 
 N_ITER = 24
 CV_FOLDS = 3
+
 # Select the winner by MAE, just like Random Forest tuning. Report extra
 # metrics for diagnosis; they do not influence hyperparameter selection.
+
 SCORING = {
     "MAE": "neg_mean_absolute_error",
     "RMSE": "neg_root_mean_squared_error",
@@ -75,6 +63,7 @@ def load_regression_splits(data_path=DATA_PATH):
     y = df[TARGET].copy()
 
     # Hash only predictors (never ADR). Identical input vectors are grouped.
+
     groups = pd.util.hash_pandas_object(X, index=False).to_numpy()
 
     outer = GroupShuffleSplit(
@@ -92,6 +81,7 @@ def load_regression_splits(data_path=DATA_PATH):
             groups[development_idx],
         )
     )
+
     train_idx = development_idx[local_train_idx]
     val_idx = development_idx[local_val_idx]
 
@@ -141,6 +131,7 @@ def main():
     baseline = check_baseline_comparability(metadata)
 
     # Separate groups again WITHIN training, for leakage-safe CV folds.
+
     groups_train = pd.util.hash_pandas_object(X_train, index=False).to_numpy()
     cv = GroupKFold(n_splits=CV_FOLDS)
 
@@ -178,6 +169,7 @@ def main():
     tuning_and_refit_seconds = perf_counter() - start
 
     # The external validation rows are scored ONLY AFTER choosing parameters.
+    
     start = perf_counter()
     predictions = search.best_estimator_.predict(X_val)
     validation_prediction_seconds = perf_counter() - start
