@@ -1,18 +1,3 @@
-"""CSE382 / Milestone 2 / Person C: XGBoost hyperparameter tuning V2 (MAE-focused absolute-error objective).
-
-Run from the Git repository root (with .venv activated):
-    python -m src.xgboost_tuning_v2
-
-Matches the XGBoost and Random Forest baselines:
-* Same cleaned/deduplicated H2 data, same 20 ADR input features.
-* Same group-aware train/validation/reserved-test partition.
-* All preprocessing and hyperparameter selection run on training rows only.
-* The final test is NEVER loaded as a modeling partition or scored here.
-
-This file deliberately includes the complete data splitting function so the
-experiment can be read and explained independently during the project viva.
-"""
-
 import hashlib
 import json
 from pathlib import Path
