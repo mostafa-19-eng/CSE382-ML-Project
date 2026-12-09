@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Fitted models (local only, excluded from ZIP and GitHub)
+artifacts/

@@ -98,7 +98,7 @@ def build_preprocessor():
  
 if __name__ == "__main__":
 
-    df = pd.read_csv('data/H2_cleaned.csv')
+    df = pd.read_csv('data/H2_cleaned_deduplicated.csv')
 
     X = df.drop(columns=['IsCanceled'])
     y = df['IsCanceled']
