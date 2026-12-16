@@ -1,0 +1,32 @@
+cluster,bookings,mean_lead_days,median_lead_days,mean_nights,mean_guests,repeat_guest_pct,top_market_segment,top_customer_type,share_pct,algorithm,variant
+0,13409,98.5667,79.0000,5.0771,2.1673,0.2312,Online TA,Transient,25.7148,kmeans,baseline
+1,644,15.9270,5.0000,1.7407,1.1165,96.1180,Corporate,Transient,1.2350,kmeans,baseline
+2,25040,104.0413,82.0000,2.9249,2.1780,0.2276,Online TA,Transient,48.0199,kmeans,baseline
+3,13052,11.7432,5.0000,1.7685,1.6502,4.8881,Online TA,Transient,25.0302,kmeans,baseline
+0,34392,109.3581,90.0000,3.8377,2.2117,0.1832,Online TA,Transient,65.9545,kmeans,optimized
+1,17109,18.6512,8.0000,1.8946,1.6992,3.8752,Online TA,Transient,32.8104,kmeans,optimized
+2,644,15.9270,5.0000,1.7407,1.1165,96.1180,Corporate,Transient,1.2350,kmeans,optimized
+0,4895,90.8413,68.0000,3.4934,2.1403,0.3269,Online TA,Transient,81.5833,agglomerative,baseline
+1,120,15.4083,5.0000,1.5833,1.1417,91.6667,Corporate,Transient,2.0000,agglomerative,baseline
+2,966,18.9658,4.0000,1.6232,1.5880,0.5176,Online TA,Transient,16.1000,agglomerative,baseline
+3,19,4.2632,3.0000,1.9474,1.3158,100.0000,Corporate,Transient,0.3167,agglomerative,baseline
+0,139,13.8849,5.0000,1.6331,1.1655,92.8058,Corporate,Transient,2.3167,agglomerative,optimized
+1,4895,90.8413,68.0000,3.4934,2.1403,0.3269,Online TA,Transient,81.5833,agglomerative,optimized
+2,966,18.9658,4.0000,1.6232,1.5880,0.5176,Online TA,Transient,16.1000,agglomerative,optimized
+-1,1324,43.3897,10.0000,3.5778,1.8097,47.7341,Corporate,Transient,2.5391,dbscan,baseline
+0,49675,79.5145,54.0000,3.1752,2.0507,0.1369,Online TA,Transient,95.2632,dbscan,baseline
+1,10,21.1000,12.5000,28.4000,1.1000,0.0000,Online TA,Transient,0.0192,dbscan,baseline
+2,20,9.0500,9.0000,13.6500,1.0000,0.0000,Aviation,Transient,0.0384,dbscan,baseline
+3,451,162.4235,153.0000,3.2395,1.8714,5.0998,Online TA,Transient,0.8649,dbscan,baseline
+4,16,298.3125,288.5000,2.0000,1.6250,0.0000,Offline TA/TO,Transient-Party,0.0307,dbscan,baseline
+5,473,5.8901,4.0000,1.4736,1.0254,98.9429,Corporate,Transient,0.9071,dbscan,baseline
+6,23,22.6087,17.0000,2.4783,1.7826,4.3478,Direct,Transient,0.0441,dbscan,baseline
+7,118,10.6017,6.0000,1.5508,1.0000,100.0000,Corporate,Transient,0.2263,dbscan,baseline
+8,17,0.7059,0.0000,1.4706,1.1176,100.0000,Direct,Transient,0.0326,dbscan,baseline
+9,10,4.0000,2.5000,3.5000,1.0000,100.0000,Aviation,Transient,0.0192,dbscan,baseline
+10,8,5.5000,4.0000,1.1250,2.0000,100.0000,Direct,Transient,0.0153,dbscan,baseline
+-1,2032,49.3991,11.0000,3.9724,1.7643,41.2894,Corporate,Transient,3.8968,dbscan,optimized
+0,49321,79.6688,54.0000,3.1558,2.0508,0.1318,Online TA,Transient,94.5843,dbscan,optimized
+1,361,160.7839,150.0000,3.2299,1.8920,3.8781,Online TA,Contract,0.6923,dbscan,optimized
+2,388,5.5773,4.0000,1.4768,1.0258,98.9691,Corporate,Transient,0.7441,dbscan,optimized
+3,43,10.9535,7.0000,1.4651,1.0000,100.0000,Corporate,Transient,0.0825,dbscan,optimized
