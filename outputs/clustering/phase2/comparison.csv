@@ -1,0 +1,7 @@
+algorithm,variant,params,train_rows,fit_time_s,n_clusters,noise_count,noise_pct,second_cluster_pct,evaluation_rows,scored_rows,scored_clusters,silhouette,davies_bouldin,full_scored_rows,davies_bouldin_full
+kmeans,baseline,"{""n_clusters"": 4}",52145,0.951966,4,0,0.000000,25.714834,3000,3000,4,0.133821,1.842929,,
+kmeans,optimized,"{""n_clusters"": 3}",52145,0.580307,3,0,0.000000,32.810432,3000,3000,3,0.158906,1.775943,,
+agglomerative,baseline,"{""n_clusters"": 4, ""linkage"": ""ward""}",6000,1.442407,4,0,0.000000,16.100000,3000,3000,4,0.161674,1.548319,,
+agglomerative,optimized,"{""linkage"": ""ward"", ""n_clusters"": 3}",6000,1.445566,3,0,0.000000,16.100000,3000,3000,3,0.156811,1.838480,,
+dbscan,baseline,"{""eps"": 1.5, ""min_samples"": 10}",52145,8.861191,11,1324,2.539074,0.907086,3000,2927,7,0.272905,1.023653,50821.000000,1.042290
+dbscan,optimized,"{""eps"": 1.5, ""min_samples"": 20}",52145,8.699480,4,2032,3.896826,0.744079,3000,2880,4,0.384927,0.733898,50113.000000,0.768168
