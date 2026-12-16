@@ -1,0 +1,38 @@
+{
+  "experiment": "Decision Tree - baseline",
+  "random_seed": 42,
+  "excluded_leakage_columns": [
+    "AssignedRoomType",
+    "BookingChanges",
+    "RoomMismatch"
+  ],
+  "rows": {
+    "training": 41716,
+    "test": 10429
+  },
+  "cv_5fold_on_train": {
+    "f1": {
+      "mean": 0.6238537686069099,
+      "std": 0.0062139150879317925
+    },
+    "roc_auc": {
+      "mean": 0.731388647320274,
+      "std": 0.004329686817244265
+    }
+  },
+  "fit_seconds": 6.546797752380371,
+  "train_accuracy": 0.9966679451529389,
+  "test": {
+    "accuracy": 0.7770639562757695,
+    "precision": 0.6322683706070288,
+    "recall": 0.6276562004440216,
+    "f1": 0.6299538437052363,
+    "roc_auc": 0.7356837436949757,
+    "confusion_matrix": {
+      "tn": 6125,
+      "fp": 1151,
+      "fn": 1174,
+      "tp": 1979
+    }
+  }
+}

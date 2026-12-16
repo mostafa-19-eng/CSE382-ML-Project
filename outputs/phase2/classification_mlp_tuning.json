@@ -1,0 +1,71 @@
+{
+  "experiment": "MLP - tuned",
+  "random_seed": 42,
+  "excluded_leakage_columns": [
+    "AssignedRoomType",
+    "BookingChanges",
+    "RoomMismatch"
+  ],
+  "rows": {
+    "training": 41716,
+    "test": 10429
+  },
+  "search_method": "GridSearchCV, 24 candidates, cv=5, scoring=roc_auc",
+  "search_space": {
+    "clf__hidden_layer_sizes": [
+      [
+        100
+      ],
+      [
+        256
+      ],
+      [
+        128,
+        64
+      ],
+      [
+        256,
+        128
+      ]
+    ],
+    "clf__alpha": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "clf__activation": [
+      "relu",
+      "tanh"
+    ]
+  },
+  "best_params": {
+    "clf__activation": "tanh",
+    "clf__alpha": 0.01,
+    "clf__hidden_layer_sizes": [
+      256,
+      128
+    ]
+  },
+  "cv_5fold_on_train": {
+    "roc_auc": {
+      "mean": 0.8837496905146459,
+      "std": 0.005480872799859836
+    }
+  },
+  "search_total_seconds": 960.9920401573181,
+  "refit_seconds": 52.56636023521423,
+  "train_accuracy": 0.8334212292645508,
+  "test": {
+    "accuracy": 0.8142679067983507,
+    "precision": 0.7334869431643625,
+    "recall": 0.6057722803679035,
+    "f1": 0.6635400382143477,
+    "roc_auc": 0.8812538282606319,
+    "confusion_matrix": {
+      "tn": 6582,
+      "fp": 694,
+      "fn": 1243,
+      "tp": 1910
+    }
+  }
+}
