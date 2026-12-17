@@ -13,14 +13,14 @@ from sklearn.model_selection import GroupKFold, GroupShuffleSplit, RandomizedSea
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer
 
-from src.regressionbaseline import (
+from src.regression.regressionbaseline import (
     FEATURES,
     RANDOM_SEED,
     TARGET,
     build_adr_preprocessor,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "H2_cleaned_deduplicated.csv"
 RESULTS_PATH = (
     PROJECT_ROOT / "outputs" / "phase2" / "hist_gradient_boosting_tuning.json"

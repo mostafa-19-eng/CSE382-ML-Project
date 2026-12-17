@@ -11,37 +11,39 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold, GroupShuffleSplit, RandomizedSearchCV
 from sklearn.pipeline import Pipeline
 
-from src.regressionbaseline import (
+from src.regression.regressionbaseline import (
     FEATURES,
     RANDOM_SEED,
     TARGET,
     build_adr_preprocessor,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "H2_cleaned_deduplicated.csv"
 RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "xgboost_tuning.json"
-BASELINE_RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "xgboost_baseline.json"
+
+# Change only this set to exclude other original features in future runs.
+# The CSV and the original feature list stay unchanged.
+DROP_FEATURES = {"Country"}
+MODEL_FEATURES = [name for name in FEATURES if name not in DROP_FEATURES]
 
 # Candidate values, NOT already-known best hyperparameters.
 # Keep the search broad enough to test different learning-rate/tree-count
 # combinations, depth, and data/feature sampling choices.
-
 PARAM_DISTRIBUTIONS = {
-    "regressor__n_estimators": [150, 250, 400, 600],
-    "regressor__max_depth": [3, 5, 7, 9],
-    "regressor__learning_rate": [0.03, 0.05, 0.10, 0.20],
-    "regressor__subsample": [0.75, 0.90, 1.0],
-    "regressor__colsample_bytree": [0.75, 0.90, 1.0],
-    "regressor__min_child_weight": [1, 3, 5],
+    "regressor__n_estimators": [200, 350, 500, 700, 1000],
+    "regressor__max_depth": [4, 6, 8, 10],
+    "regressor__learning_rate": [0.03, 0.05, 0.08, 0.12],
+    "regressor__subsample": [0.8, 0.9, 1.0],
+    "regressor__colsample_bytree": [0.75, 0.9, 1.0],
+    "regressor__min_child_weight": [1, 3, 6],
+    "regressor__reg_lambda": [0.5, 1.0, 3.0],
 }
 
-N_ITER = 24
+N_ITER = 40
 CV_FOLDS = 3
-
 # Select the winner by MAE, just like Random Forest tuning. Report extra
 # metrics for diagnosis; they do not influence hyperparameter selection.
-
 SCORING = {
     "MAE": "neg_mean_absolute_error",
     "RMSE": "neg_root_mean_squared_error",
@@ -63,7 +65,6 @@ def load_regression_splits(data_path=DATA_PATH):
     y = df[TARGET].copy()
 
     # Hash only predictors (never ADR). Identical input vectors are grouped.
-
     groups = pd.util.hash_pandas_object(X, index=False).to_numpy()
 
     outer = GroupShuffleSplit(
@@ -81,7 +82,6 @@ def load_regression_splits(data_path=DATA_PATH):
             groups[development_idx],
         )
     )
-
     train_idx = development_idx[local_train_idx]
     val_idx = development_idx[local_val_idx]
 
@@ -102,45 +102,38 @@ def load_regression_splits(data_path=DATA_PATH):
         "split_method": "Two-stage GroupShuffleSplit on ADR input-feature hashes",
         "random_seed": RANDOM_SEED,
         "final_test_evaluated": False,
-        "input_features": FEATURES,
+        "input_features": MODEL_FEATURES,
+        "split_grouping_features": FEATURES,
     }
     return X.iloc[train_idx], X.iloc[val_idx], y.iloc[train_idx], y.iloc[val_idx], metadata
 
 
-def check_baseline_comparability(metadata):
-    """If the baseline JSON exists, fail on incomparable data/splits/features."""
-    if not BASELINE_RESULTS_PATH.is_file():
-        print("Baseline JSON not found; continuing without baseline comparison.", flush=True)
-        return None
-
-    baseline = json.loads(BASELINE_RESULTS_PATH.read_text(encoding="utf-8"))
-    keys = ("dataset_sha256", "rows", "split_method", "random_seed", "input_features")
-    for key in keys:
-        if baseline.get(key) != metadata.get(key):
-            raise ValueError(
-                f"Baseline mismatch for '{key}': compare only models trained "
-                "on the same dataset, feature list, and splitting protocol."
-            )
-    if baseline.get("experiment") != "XGBoost Regressor - baseline (untuned)":
-        raise ValueError("Baseline JSON does not describe the XGBoost baseline.")
-    return baseline
-
-
 def main():
     X_train, X_val, y_train, y_val, metadata = load_regression_splits()
-    baseline = check_baseline_comparability(metadata)
+    # Preserve the original 20-feature row split to compare on the same rows.
+    # Model training and CV use only the selected feature columns.
+    X_train = X_train[MODEL_FEATURES]
+    X_val = X_val[MODEL_FEATURES]
 
-    # Separate groups again WITHIN training, for leakage-safe CV folds.
-
+    # Group on the 19 ACTUAL model inputs so identical feature vectors
+    # cannot be split across the training CV folds.
     groups_train = pd.util.hash_pandas_object(X_train, index=False).to_numpy()
     cv = GroupKFold(n_splits=CV_FOLDS)
 
+    # Reuse the team's original preprocessing, excluding Country only here.
+    preprocessor = build_adr_preprocessor()
+    preprocessor.transformers = [
+        (name, transformer, [col for col in columns if col in MODEL_FEATURES])
+        for name, transformer, columns in preprocessor.transformers
+    ]
+
     model = Pipeline([
-        ("preprocessor", build_adr_preprocessor()),
+        ("preprocessor", preprocessor),
         ("regressor", XGBRegressor(
-            objective="reg:squarederror",
+            objective="reg:absoluteerror",
             random_state=RANDOM_SEED,
-            n_jobs=2,                 # Control CPU usage on the Mac.
+            n_jobs=2,
+            verbosity=0,
         )),
     ])
 
@@ -153,34 +146,43 @@ def main():
         cv=cv,
         n_jobs=1,                   # Avoid parallelism on top of XGBoost's n_jobs.
         random_state=RANDOM_SEED,
-        verbose=2,
+        verbose=0,
         return_train_score=False,
         error_score="raise",        # Surface errors rather than silently skipping.
     )
 
-    print("Starting XGBoost Hyperparameter Tuning...", flush=True)
-    print(f"Training rows: {len(X_train)}; validation rows: {len(X_val)}", flush=True)
-    print(f"Tuning: {N_ITER} candidates x {CV_FOLDS} grouped folds = "
-          f"{N_ITER * CV_FOLDS} CV fits (+ best-model refit)", flush=True)
-    print("CV tuning uses training data only. Final test is NOT evaluated.", flush=True)
+    print("XGBoost Tuned V3 — Country excluded", flush=True)
 
     start = perf_counter()
     search.fit(X_train, y_train, groups=groups_train)
     tuning_and_refit_seconds = perf_counter() - start
 
     # The external validation rows are scored ONLY AFTER choosing parameters.
-    
     start = perf_counter()
     predictions = search.best_estimator_.predict(X_val)
     validation_prediction_seconds = perf_counter() - start
 
-    mse = float(mean_squared_error(y_val, predictions))
-    validation_metrics = {
-        "MAE": round(float(mean_absolute_error(y_val, predictions)), 4),
-        "MSE": round(mse, 4),
-        "RMSE": round(float(np.sqrt(mse)), 4),
-        "R2": round(float(r2_score(y_val, predictions)), 4),
-    }
+    def score(actual, predicted):
+        mse = float(mean_squared_error(actual, predicted))
+        return {
+            "MAE": round(float(mean_absolute_error(actual, predicted)), 4),
+            "MSE": round(mse, 4),
+            "RMSE": round(float(np.sqrt(mse)), 4),
+            "R2": round(float(r2_score(actual, predicted)), 4),
+        }
+
+    validation_metrics = score(y_val, predictions)
+
+    # The original 20-feature split may contain equal 19-feature vectors
+    # across training/validation. Record this issue without touching final test.
+    train_vectors = set(groups_train)
+    validation_vectors = pd.util.hash_pandas_object(X_val, index=False).to_numpy()
+    new_vector_mask = np.array([v not in train_vectors for v in validation_vectors])
+    overlap_count = int((~new_vector_mask).sum())
+    clean_metrics = (
+        score(y_val.iloc[new_vector_mask], predictions[new_vector_mask])
+        if new_vector_mask.any() else None
+    )
 
     # Show the top five candidates by CV MAE, not by validation performance.
     ordered_indices = np.argsort(search.cv_results_["rank_test_MAE"])[:5]
@@ -195,10 +197,12 @@ def main():
 
     best_index = search.best_index_
     results = {
-        "experiment": "XGBoost Regressor - hyperparameter tuned",
+        "experiment": "XGBoost Regressor - MAE-focused hyperparameter tuning V3 (no Country)",
         "task": "Predict ADR at booking creation",
         **metadata,
         "xgboost_version": xgboost.__version__,
+        "model_objective": "reg:absoluteerror",
+        "excluded_features": sorted(DROP_FEATURES),
         "preprocessing": "Person C Milestone 1: training-fold-only imputation, encoding, month transformation and scaling",
         "search": {
             "method": "RandomizedSearchCV",
@@ -222,28 +226,25 @@ def main():
             "top_five_candidates_by_cv_MAE": top_candidates,
         },
         "validation_metrics": validation_metrics,
+        "validation_same_feature_vectors_as_train": overlap_count,
+        "validation_unique_input_rows": int(new_vector_mask.sum()),
+        "validation_metrics_without_shared_feature_vectors": clean_metrics,
         "tuning_and_refit_seconds": round(tuning_and_refit_seconds, 2),
         "validation_prediction_seconds": round(validation_prediction_seconds, 2),
         "final_test_evaluated": False,
-        "note": "CV selects hyperparameters on training only; external validation is scored afterwards. The final test is untouched.",
+        "note": "Hyperparameter CV uses the 19 selected inputs. Validation rows follow the unchanged 20-feature split; shared 19-feature vectors can make full-validation metrics optimistic. Validation already viewed in earlier experiments; final test untouched.",
     }
-
-    if baseline is not None:
-        baseline_metrics = baseline.get("validation_metrics", {})
-        results["baseline_validation_metrics"] = baseline_metrics
-        results["delta_vs_baseline_validation"] = {
-            metric: round(validation_metrics[metric] - float(baseline_metrics[metric]), 4)
-            for metric in ("MAE", "MSE", "RMSE", "R2")
-            if metric in baseline_metrics
-        }
 
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
     RESULTS_PATH.write_text(
         json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    print(json.dumps(results, indent=2, ensure_ascii=False))
-    print(f"\nSaved results to: {RESULTS_PATH.relative_to(PROJECT_ROOT)}")
+    for name, value in validation_metrics.items():
+        print(f"{name}: {value}")
+    if overlap_count:
+        print(f"Note: {overlap_count} validation rows share the same 19-feature inputs as training; see JSON for overlap-free metrics.")
+    print(f"Saved: {RESULTS_PATH.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":
