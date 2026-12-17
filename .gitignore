@@ -221,3 +221,6 @@ __marimo__/
 
 # Fitted models (local only, excluded from ZIP and GitHub)
 artifacts/
+# HotelIQ local environment and build caches
+.venv-demo/
+.cache/
