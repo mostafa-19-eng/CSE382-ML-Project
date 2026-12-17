@@ -1,0 +1,20 @@
+.stMainBlockContainer:has(.st-key-analytics) {max-width:1270px;padding-top:2.5rem}
+.st-key-analytics {--accent:var(--teal)}
+.st-key-analytics h1 {font-size:2.2rem;letter-spacing:-.04em;padding-bottom:0}
+.st-key-analytics h3 {font-size:1.2rem;letter-spacing:-.015em}
+.st-key-analytics [data-testid="stMetric"] {background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 17px}
+.st-key-analytics [data-testid="stMetricValue"] {font-size:clamp(21px,2.1vw,30px);font-weight:650;color:var(--accent)}
+.st-key-analytics [data-baseweb="select"]>div {background:var(--card);border-color:var(--line)}
+.st-key-analytics [data-testid="stPlotlyChart"] {border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.st-key-analytics .flow {display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.flow div {padding:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;flex:1;min-width:160px}
+.flow b {overflow-wrap:anywhere;color:var(--teal);display:block;margin-bottom:6px}
+.flow span {font-size:14px;color:#cbd5e1}
+@media(max-width:740px){
+ .st-key-analytics .flow {flex-direction:column;gap:4px}
+ .flow div {width:100%}
+ .flow i {transform:rotate(90deg)}
+ .stMainBlockContainer:has(.st-key-analytics){padding-top:3.5rem}
+ .st-key-analytics h1{font-size:1.85rem}
+ .st-key-analytics [class*="st-key-kpi_"] [data-testid="stColumn"] {min-width:42%;flex:1 1 42%;width:42%}
+}
