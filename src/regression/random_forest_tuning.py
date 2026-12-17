@@ -9,10 +9,10 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold, RandomizedSearchCV
 from sklearn.pipeline import Pipeline
 
-from src.random_forest_baseline import load_regression_splits
-from src.regressionbaseline import RANDOM_SEED, build_adr_preprocessor
+from src.regression.random_forest_baseline import load_regression_splits
+from src.regression.regressionbaseline import RANDOM_SEED, build_adr_preprocessor
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "random_forest_tuning.json"
 
 # Every value is a candidate, NOT a result. The search will select the winner.
