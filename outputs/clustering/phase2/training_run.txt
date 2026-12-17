@@ -1,0 +1,28 @@
+Preserved fits
+python -m src.clustering.kmeans_baseline
+data\H2_cleaned_deduplicated.csv: 52,145 rows. kmeans_baseline fits 52,145 rows.
+kmeans_baseline {'n_clusters': 4}: 4 clusters, 0 noise, Silhouette 0.13382131519571253, Davies-Bouldin 1.842928840044276, 1.013s fit.
+python -m src.clustering.kmeans_tuning
+data\H2_cleaned_deduplicated.csv: 52,145 rows. kmeans_optimized fits 52,145 rows.
+kmeans_optimized {'n_clusters': 3}: 3 clusters, 0 noise, Silhouette 0.1589064507202897, Davies-Bouldin 1.7759425315355317, 0.615s fit.
+python -m src.clustering.agglomerative_baseline
+data\H2_cleaned_deduplicated.csv: 6,000 fitted rows. agglomerative_baseline {'n_clusters': 4, 'linkage': 'ward'}: 4 clusters, 0 noise, Silhouette 0.1616737544127385, Davies-Bouldin 1.548319423897245, 1.443s fit.
+python -m src.clustering.agglomerative_tuning
+
+Refitted configurations
+python -m src.clustering.agglomerative_tuning
+data\H2_cleaned_deduplicated.csv: 6,000 fitted rows. agglomerative_optimized {'linkage': 'ward', 'n_clusters': 3}: 3 clusters, 0 noise, Silhouette 0.15681115057207318, Davies-Bouldin 1.838480452569046, 1.429s fit.
+python -m src.clustering.dbscan_baseline
+data\H2_cleaned_deduplicated.csv: 52,145 fitted rows. dbscan_baseline {'eps': 1.5, 'min_samples': 10}: 11 clusters, 1324 noise, Silhouette 0.27290511662548206, Davies-Bouldin 1.0236529207325975, 8.680s fit.
+python -m src.clustering.dbscan_tuning
+data\H2_cleaned_deduplicated.csv: 52,145 fitted rows. dbscan_optimized {'eps': 1.5, 'min_samples': 20}: 4 clusters, 2032 noise, Silhouette 0.3849267930824928, Davies-Bouldin 0.7338977012253494, 9.052s fit.
+
+Updated comparison
+    algorithm   variant  train_rows  n_clusters  noise_pct  scored_rows  silhouette  davies_bouldin  fit_time_s
+       kmeans  baseline       52145           4     0.0000         3000      0.1338          1.8429      1.0134
+       kmeans optimized       52145           3     0.0000         3000      0.1589          1.7759      0.6151
+agglomerative  baseline        6000           4     0.0000         3000      0.1617          1.5483      1.4427
+agglomerative optimized        6000           3     0.0000         3000      0.1568          1.8385      1.4289
+       dbscan  baseline       52145          11     2.5391         2927      0.2729          1.0237      8.6800
+       dbscan optimized       52145           4     3.8968         2880      0.3849          0.7339      9.0521
+Results and figures: outputs\clustering\phase2

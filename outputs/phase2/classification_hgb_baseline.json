@@ -1,0 +1,62 @@
+{
+  "experiment": "HistGradientBoosting Classifier - baseline (untuned)",
+  "task": "Predict IsCanceled at booking creation",
+  "dataset": "data\\H2_cleaned_deduplicated.csv",
+  "dataset_sha256": "a84cf0b68eb11ea0d9ad0abb2f000e645cd7c855fdf8918b3c434bef7f8eaf9a",
+  "rows": {
+    "total": 52145,
+    "training": 33372,
+    "validation": 8344,
+    "reserved_final_test": 10429
+  },
+  "split_method": "Stratified 80/20 (final test), then stratified 80/20 train/validation of the rest",
+  "random_seed": 42,
+  "excluded_leakage_columns": [
+    "AssignedRoomType",
+    "BookingChanges",
+    "RoomMismatch"
+  ],
+  "final_test_evaluated": false,
+  "cv_5fold_on_train": {
+    "accuracy": {
+      "mean": 0.8180510247716276,
+      "std": 0.00261236681791288
+    },
+    "precision": {
+      "mean": 0.7304220265251687,
+      "std": 0.006321814541624486
+    },
+    "recall": {
+      "mean": 0.6310466584084833,
+      "std": 0.004393861322949606
+    },
+    "f1": {
+      "mean": 0.677092658578235,
+      "std": 0.004224673519626808
+    },
+    "roc_auc": {
+      "mean": 0.8881340003447915,
+      "std": 0.003627844412725188
+    },
+    "pr_auc": {
+      "mean": 0.7802173950125413,
+      "std": 0.005026441918747214
+    },
+    "fit_seconds_per_fold": 3.607978868484497
+  },
+  "train_seconds": 4.189496099948883,
+  "validation": {
+    "accuracy": 0.8193911792905082,
+    "precision": 0.7246569278441788,
+    "recall": 0.6490880253766852,
+    "f1": 0.684793976155616,
+    "roc_auc": 0.8862537665792827,
+    "pr_auc": 0.7788050121198372,
+    "confusion_matrix": {
+      "tn": 5200,
+      "fp": 622,
+      "fn": 885,
+      "tp": 1637
+    }
+  }
+}
