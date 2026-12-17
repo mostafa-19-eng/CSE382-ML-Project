@@ -1,0 +1,109 @@
+{
+  "experiment": "One-time held-out final regression evaluation",
+  "task": "Predict ADR at booking creation",
+  "dataset": "data/H2_cleaned_deduplicated.csv",
+  "dataset_sha256": "8822dad045ee42f404534c0531656d52e53eeea654552a24df50a66d975226da",
+  "split_method": "Two-stage GroupShuffleSplit on ADR input-feature hashes",
+  "random_seed": 42,
+  "split_grouping_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "development_rows_train_plus_validation": 41748,
+  "final_test_rows": 10397,
+  "selected_final_model_before_test": "Hybrid Residual",
+  "model_versions": {
+    "Random Forest": "RF tuned V1",
+    "XGBoost": "XGBoost tuned V3 (without Country)",
+    "HistGradientBoosting": "HGB tuned V1",
+    "VotingRegressor": "Equal-weight voting of three tuned models",
+    "Hybrid Residual": "VotingRegressor + OOF residual correction"
+  },
+  "hybrid_residual_correction_weight": 0.5,
+  "final_test_metrics": {
+    "Random Forest": {
+      "MAE": 10.304,
+      "MSE": 292.8158,
+      "RMSE": 17.1119,
+      "R2": 0.814
+    },
+    "XGBoost": {
+      "MAE": 9.7355,
+      "MSE": 282.9123,
+      "RMSE": 16.82,
+      "R2": 0.8203
+    },
+    "HistGradientBoosting": {
+      "MAE": 10.9822,
+      "MSE": 294.4845,
+      "RMSE": 17.1606,
+      "R2": 0.8129
+    },
+    "VotingRegressor": {
+      "MAE": 9.9398,
+      "MSE": 273.1654,
+      "RMSE": 16.5277,
+      "R2": 0.8265
+    },
+    "Hybrid Residual": {
+      "MAE": 9.9103,
+      "MSE": 270.8801,
+      "RMSE": 16.4584,
+      "R2": 0.8279
+    }
+  },
+  "final_test_19_feature_overlap_rows": 905,
+  "final_test_19_feature_overlap_free_rows": 9492,
+  "final_test_overlap_free_metrics": {
+    "Random Forest": {
+      "MAE": 10.5953,
+      "MSE": 300.1176,
+      "RMSE": 17.3239,
+      "R2": 0.8141
+    },
+    "XGBoost": {
+      "MAE": 10.0511,
+      "MSE": 287.9212,
+      "RMSE": 16.9682,
+      "R2": 0.8216
+    },
+    "HistGradientBoosting": {
+      "MAE": 11.101,
+      "MSE": 296.6056,
+      "RMSE": 17.2222,
+      "R2": 0.8163
+    },
+    "VotingRegressor": {
+      "MAE": 10.1783,
+      "MSE": 278.0304,
+      "RMSE": 16.6742,
+      "R2": 0.8278
+    },
+    "Hybrid Residual": {
+      "MAE": 10.1477,
+      "MSE": 275.7671,
+      "RMSE": 16.6062,
+      "R2": 0.8292
+    }
+  },
+  "final_test_evaluated": true,
+  "note": "All five models use the same held-out test rows. Tuned models were refitted on train+validation without new hyperparameter search. The hybrid was selected using validation before the test. Individual and voting scores are reported for documentation, not for choosing or tuning a new final model. The overlap-free scores diagnose input matches introduced by dropping Country from the XGBoost/residual inputs."
+}
