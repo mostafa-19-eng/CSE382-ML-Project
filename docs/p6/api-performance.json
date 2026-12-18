@@ -1,0 +1,58 @@
+{
+  "first_prediction_ms": 3206.28,
+  "repeated_prediction_ms": {
+    "samples": [
+      188.25,
+      271.57,
+      179.19,
+      181.28,
+      177.99,
+      177.71,
+      182.28
+    ],
+    "minimum": 177.71,
+    "median": 181.28,
+    "maximum": 271.57
+  },
+  "first_all_comparisons_ms": 534.58,
+  "warm_comparison_ms": {
+    "samples": [
+      485.69,
+      475.44,
+      478.57,
+      473.83,
+      478.09,
+      477.24,
+      464.02
+    ],
+    "minimum": 464.02,
+    "median": 477.24,
+    "maximum": 485.69
+  },
+  "cache": {
+    "first": {
+      "hits": 0,
+      "misses": 3,
+      "maxsize": 10,
+      "currsize": 3
+    },
+    "repeat": {
+      "hits": 21,
+      "misses": 3,
+      "maxsize": 10,
+      "currsize": 3
+    },
+    "first_all": {
+      "hits": 28,
+      "misses": 5,
+      "maxsize": 10,
+      "currsize": 5
+    },
+    "warm_all": {
+      "hits": 91,
+      "misses": 5,
+      "maxsize": 10,
+      "currsize": 5
+    }
+  }
+}

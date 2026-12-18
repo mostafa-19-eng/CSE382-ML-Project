@@ -4,6 +4,11 @@
 .st-key-analytics h3 {font-size:1.2rem;letter-spacing:-.015em}
 .st-key-analytics [data-testid="stMetric"] {background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 17px}
 .st-key-analytics [data-testid="stMetricValue"] {font-size:clamp(21px,2.1vw,30px);font-weight:650;color:var(--accent)}
+.st-key-analytics [data-testid="stMetricValue"],
+.st-key-analytics [data-testid="stMetricValue"] > div {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
 .st-key-analytics [data-baseweb="select"]>div {background:var(--card);border-color:var(--line)}
 .st-key-analytics [data-testid="stPlotlyChart"] {border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .st-key-analytics .flow {display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:4px 0}

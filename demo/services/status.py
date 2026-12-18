@@ -6,6 +6,11 @@ def system_status():
     entries = registry()
     for e in entries.values():
         e["analysis_available"] = all((ROOT / p).is_file() for p in e["sources"])
+        if e["analysis_available"]:
+            try:
+                results.evaluation(e)
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                e["analysis_available"] = False
         e["availability"] = "analysis_only" if e["analysis_available"] else "unavailable"
         if e["artifact"]:
             try:

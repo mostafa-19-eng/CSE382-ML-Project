@@ -1,0 +1,468 @@
+{
+  "freshHealthMs": 835,
+  "browser": "159.0.8154.107",
+  "viewports": {
+    "desktop": {
+      "HotelIQ": {
+        "milliseconds": 0,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 1
+      },
+      "Live Prediction": {
+        "milliseconds": 3656,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Dataset & EDA": {
+        "milliseconds": 373,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 0,
+        "images": 3
+      },
+      "Regression": {
+        "milliseconds": 147,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Classification": {
+        "milliseconds": 339,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 1
+      },
+      "Clustering": {
+        "milliseconds": 357,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 2
+      },
+      "PCA & LDA": {
+        "milliseconds": 363,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 6,
+        "tables": 2,
+        "images": 2
+      },
+      "Model Comparison": {
+        "milliseconds": 248,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 0
+      },
+      "Hyperparameters": {
+        "milliseconds": 134,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 0
+      },
+      "System Status": {
+        "milliseconds": 623,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      }
+    },
+    "laptop": {
+      "HotelIQ": {
+        "milliseconds": 0,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 1
+      },
+      "Live Prediction": {
+        "milliseconds": 924,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Dataset & EDA": {
+        "milliseconds": 2255,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 0,
+        "images": 3
+      },
+      "Regression": {
+        "milliseconds": 160,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Classification": {
+        "milliseconds": 383,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 1
+      },
+      "Clustering": {
+        "milliseconds": 396,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 2
+      },
+      "PCA & LDA": {
+        "milliseconds": 392,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 6,
+        "tables": 2,
+        "images": 2
+      },
+      "Model Comparison": {
+        "milliseconds": 263,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 0
+      },
+      "Hyperparameters": {
+        "milliseconds": 137,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 0
+      },
+      "System Status": {
+        "milliseconds": 580,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      }
+    },
+    "tablet": {
+      "HotelIQ": {
+        "milliseconds": 0,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 1
+      },
+      "Live Prediction": {
+        "milliseconds": 923,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Dataset & EDA": {
+        "milliseconds": 2230,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 0,
+        "images": 3
+      },
+      "Regression": {
+        "milliseconds": 768,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Classification": {
+        "milliseconds": 796,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 1
+      },
+      "Clustering": {
+        "milliseconds": 838,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 2
+      },
+      "PCA & LDA": {
+        "milliseconds": 853,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 6,
+        "tables": 2,
+        "images": 2
+      },
+      "Model Comparison": {
+        "milliseconds": 814,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 0
+      },
+      "Hyperparameters": {
+        "milliseconds": 824,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 6,
+        "images": 0
+      },
+      "System Status": {
+        "milliseconds": 856,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      }
+    },
+    "mobile": {
+      "HotelIQ": {
+        "milliseconds": 0,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 1
+      },
+      "Live Prediction": {
+        "milliseconds": 881,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Dataset & EDA": {
+        "milliseconds": 2192,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 0,
+        "images": 3
+      },
+      "Regression": {
+        "milliseconds": 847,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      },
+      "Classification": {
+        "milliseconds": 811,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 1
+      },
+      "Clustering": {
+        "milliseconds": 812,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 2
+      },
+      "PCA & LDA": {
+        "milliseconds": 806,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 6,
+        "tables": 2,
+        "images": 2
+      },
+      "Model Comparison": {
+        "milliseconds": 759,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 2,
+        "images": 0
+      },
+      "Hyperparameters": {
+        "milliseconds": 757,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 3,
+        "tables": 6,
+        "images": 0
+      },
+      "System Status": {
+        "milliseconds": 841,
+        "overflow": 0,
+        "overflowing": [],
+        "truncatedMetrics": [],
+        "inaccessible": [],
+        "plots": 0,
+        "tables": 0,
+        "images": 0
+      }
+    }
+  },
+  "firstHomeMs": 1860,
+  "sidebarAccessibility": "- text: HotelIQ\n- button \"home Home\":\n  - text: home\n  - paragraph: Home\n- button \"bolt Live Prediction\":\n  - text: bolt\n  - paragraph: Live Prediction\n- button \"database Dataset & EDA\":\n  - text: database\n  - paragraph: Dataset & EDA\n- button \"trending_up Regression\":\n  - text: trending_up\n  - paragraph: Regression\n- button \"category Classification\":\n  - text: category\n  - paragraph: Classification\n- button \"hub Clustering\":\n  - text: hub\n  - paragraph: Clustering\n- button \"layers PCA & LDA\":\n  - text: layers\n  - paragraph: PCA & LDA\n- button \"compare_arrows Model Comparison\":\n  - text: compare_arrows\n  - paragraph: Model Comparison\n- button \"tune Hyperparameters\":\n  - text: tune\n  - paragraph: Hyperparameters\n- button \"monitor_heart System Status\":\n  - text: monitor_heart\n  - paragraph: System Status",
+  "firstDatasetMs": 2959,
+  "browserFirstPredictionMs": 1734,
+  "browserAllComparisonsMs": 1031,
+  "logisticCvRendered": true,
+  "infoAlert": {
+    "foreground": "rgb(61, 157, 243)",
+    "backgrounds": [
+      [
+        null,
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "stMarkdownContainer",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        null,
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "stAlertContentInfo",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        null,
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "stAlertContainer",
+        "rgba(61, 157, 243, 0.2)"
+      ],
+      [
+        "stAlert",
+        "rgba(0, 0, 0, 0)"
+      ]
+    ]
+  },
+  "memory": [
+    {
+      "Id": 7960,
+      "WorkingSet64": 11247616,
+      "PeakWorkingSet64": 11288576
+    },
+    {
+      "Id": 7612,
+      "WorkingSet64": 657416192,
+      "PeakWorkingSet64": 974454784
+    }
+  ],
+  "passed": true,
+  "blocked": [],
+  "pageErrors": []
+}

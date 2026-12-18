@@ -6,7 +6,7 @@ import streamlit as st
 from demo.inference import BookingInput
 from demo.inference.booking import category_map, MONTHS, TEXT
 from demo.services import artifacts, results
-from demo.registry import LIVE, defaults
+from demo.registry import LIVE, defaults, registry
 
 LABELS = {
     "ArrivalDate":"Arrival date", "LeadTime":"Lead time (days)",
@@ -66,6 +66,9 @@ def replace_booking(use_example):
         if key.startswith("field_") or (not use_example and key.startswith("pick_")):
             del state[key]
     if not use_example:
+        for task, model in defaults(registry()).items():
+            state[f"pick_{task}"] = model
+        state.pick_compare = False
         state.pop("choices", None)
 
 
