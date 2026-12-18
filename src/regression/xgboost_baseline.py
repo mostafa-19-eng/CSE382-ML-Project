@@ -20,10 +20,10 @@ from src.regression.regressionbaseline import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "H2_cleaned_deduplicated.csv"
-# Keep the original 20-feature baseline JSON untouched.
+
 RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "xgboost_baseline.json"
 
-# Change this set to try different subsets of the original features.
+
 DROP_FEATURES = {"Country"}
 MODEL_FEATURES = [feature for feature in FEATURES if feature not in DROP_FEATURES]
 
@@ -43,7 +43,7 @@ def load_regression_splits(data_path=DATA_PATH):
     X = df[FEATURES].copy()
     y = df[TARGET].copy()
 
-    # Group by the inputs, not by ADR: identical input vectors stay together.
+   
     groups = pd.util.hash_pandas_object(
         X, index=False
     ).to_numpy()
@@ -75,12 +75,16 @@ def load_regression_splits(data_path=DATA_PATH):
     train_idx = development_idx[local_train_idx]
     val_idx = development_idx[local_val_idx]
 
+      
+    # hena bnt2akd en mfesh hashing mtkrr
     assert len(set(groups[train_idx]) & set(groups[val_idx])) == 0
     assert len(set(groups[train_idx]) & set(groups[test_idx])) == 0
     assert len(set(groups[val_idx]) & set(groups[test_idx])) == 0
 
+     #lazem el hash yb2a nfs 3dd eldata
     assert len(train_idx) + len(val_idx) + len(test_idx) == len(df)
 
+    # m3lomat w 5alas
     metadata = {
         "dataset": "data/H2_cleaned_deduplicated.csv",
         "dataset_sha256": hashlib.sha256(
@@ -111,20 +115,20 @@ def main():
 
     X_train, X_val, y_train, y_val, metadata = load_regression_splits()
 
-    # Keep the original 20-feature split; use 19 features for the model.
+   
     X_train = X_train[MODEL_FEATURES]
     X_val = X_val[MODEL_FEATURES]
     metadata["split_grouping_features"] = FEATURES
     metadata["input_features"] = MODEL_FEATURES
 
-    # Reuse the team's original preprocessing without changing its source.
     preprocessor = build_adr_preprocessor()
+    # 7lena moshkelt el country feature hena fel preprocessor
     preprocessor.transformers = [
         (name, transformer, [col for col in columns if col in MODEL_FEATURES])
         for name, transformer, columns in preprocessor.transformers
     ]
 
-    # XGBoost baseline: model defaults, no hyperparameter search.
+
     model = Pipeline([
         ("preprocessor", preprocessor),
         ("regressor", XGBRegressor(
@@ -135,23 +139,24 @@ def main():
     ])
 
     start = perf_counter()
-
+    #yt3lm
     model.fit(X_train, y_train)
 
     training_seconds = perf_counter() - start
 
     start = perf_counter()
-
+    #ne5tbro
     predictions = model.predict(X_val)
 
     prediction_seconds = perf_counter() - start
 
     mse = float(mean_squared_error(y_val, predictions))
 
-    # The original split was grouped on 20 features. After dropping Country,
-    # some validation inputs may match training inputs on the remaining 19.
+     # bn3ml hash lel training b3d ma shelna Country
     train_groups = set(pd.util.hash_pandas_object(X_train, index=False).to_numpy())
+     # bn3ml hash lel validation 3shan n2arnhom
     val_groups = pd.util.hash_pandas_object(X_val, index=False).to_numpy()
+    # True lw msh mawgood fel train, False lw motabe2
     overlap_free = np.array([group not in train_groups for group in val_groups])
 
     results = {

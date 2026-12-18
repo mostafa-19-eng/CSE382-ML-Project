@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 
@@ -28,6 +29,8 @@ BASE_PREDICTION_COLUMN = "BasePrediction"
 
 def build_residual_model():
     preprocessor = build_adr_preprocessor()
+
+    # bnshil Country w bnzawed BasePrediction lel numerical
     preprocessor.transformers = [
         (
             name,
@@ -54,18 +57,21 @@ def build_residual_model():
 
 
 def add_base_prediction(features, predictions):
+    # bnzawed prediction el voting ka feature gdeeda
     result = features[V3_FEATURES].copy()
     result[BASE_PREDICTION_COLUMN] = np.asarray(predictions, dtype=float)
     return result
 
 
 def generate_oof_voting_predictions(experiments, X_train, y_train):
+    # bn2asem el train 3 folds 3la asas el 19 features
     groups = pd.util.hash_pandas_object(
         X_train[V3_FEATURES], index=False
     ).to_numpy()
     splitter = GroupKFold(n_splits=OOF_FOLDS)
     predictions = np.full(len(X_train), np.nan, dtype=float)
 
+    # kol fold byetwa2a3 mn model matdrbsh 3la nafs el rows
     for train_indices, holdout_indices in splitter.split(X_train, y_train, groups):
         fold_voter = build_voter(experiments)
         fold_voter.fit(X_train.iloc[train_indices], y_train.iloc[train_indices])
@@ -77,6 +83,7 @@ def generate_oof_voting_predictions(experiments, X_train, y_train):
 
 
 def without_train_overlap(X_train, X_val):
+    # bnshof el validation rows elly malhash overlap m3 el train
     train_hashes = set(
         pd.util.hash_pandas_object(X_train[V3_FEATURES], index=False).to_numpy()
     )
@@ -91,8 +98,11 @@ def main():
     experiments = load_tuned_results(metadata)
 
     oof_predictions = generate_oof_voting_predictions(experiments, X_train, y_train)
+
+    # residual = el ADR el 7a2e2y - prediction el voting
     residual_targets = y_train.to_numpy(dtype=float) - oof_predictions
 
+    # el residual model byet3alem yetwa2a3 el error
     residual_model = build_residual_model()
     residual_model.fit(add_base_prediction(X_train, oof_predictions), residual_targets)
 
@@ -102,6 +112,8 @@ def main():
     predicted_residuals = residual_model.predict(
         add_base_prediction(X_val, voting_predictions)
     )
+
+    # el final prediction = voting + nos el predicted residual
     final_predictions = voting_predictions + CORRECTION_WEIGHT * predicted_residuals
 
     validation_metrics = metrics(y_val, final_predictions)

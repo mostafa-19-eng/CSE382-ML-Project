@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 from time import perf_counter
@@ -15,7 +16,8 @@ from src.regression.regressionbaseline import RANDOM_SEED, build_adr_preprocesso
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "random_forest_tuning.json"
 
-# Every value is a candidate, NOT a result. The search will select the winner.
+
+# el hyperparameters w el values elly hangarabha
 PARAM_DISTRIBUTIONS = {
     "regressor__n_estimators": [60, 100, 150],
     "regressor__max_depth": [12, 20, None],
@@ -23,38 +25,39 @@ PARAM_DISTRIBUTIONS = {
     "regressor__min_samples_leaf": [1, 2, 4],
     "regressor__max_features": [0.5, 1.0],
 }
-N_ITER = 8
-CV_FOLDS = 3
+
+N_ITER = 8 
+CV_FOLDS = 3 
 SCORING = "neg_mean_absolute_error"
 
 
 def main():
     X_train, X_val, y_train, y_val, metadata = load_regression_splits()
 
-    # Group exact matches in the 20 regression input features together.
-    # This prevents identical feature vectors spanning CV training/validation.
+    # el rows el motab2a tefdal sawa fel CV
     groups = pd.util.hash_pandas_object(X_train, index=False).to_numpy()
     cv = GroupKFold(n_splits=CV_FOLDS)
 
+    # el preprocessing byt3ml gowa kol fold 3shan nmn3 leakage
     pipeline = Pipeline([
         ("preprocessor", build_adr_preprocessor()),
         ("regressor", RandomForestRegressor(
             random_state=RANDOM_SEED,
-            n_jobs=2,  # Keep CPU use controlled on a laptop.
+            n_jobs=2,  
         )),
     ])
 
     search = RandomizedSearchCV(
-        estimator=pipeline,
+        estimator=pipeline,                      
         param_distributions=PARAM_DISTRIBUTIONS,
-        n_iter=N_ITER,
-        scoring=SCORING,
-        cv=cv,
-        n_jobs=1,  # Avoid nested parallelism (RF itself uses 2 jobs).
-        refit=True,
+        n_iter=N_ITER,   # bygrb el 8 itt
+        scoring=SCORING, # b use el negtive mae
+        cv=cv,           # byst5m 3 kfolds
+        n_jobs=1,        # search 1 at a time
+        refit=True,          # lma n5ls kolo bnsbt a7sn haga w nbny beha el model
         random_state=RANDOM_SEED,
-        return_train_score=False,
-        error_score="raise",
+        return_train_score=False, # mby5znsh el training scores
+        error_score="raise",  # bytl3 el errors
         verbose=2,
     )
 
@@ -63,20 +66,19 @@ def main():
     print("Final test set is reserved; it is NOT evaluated.", flush=True)
 
     start = perf_counter()
-    search.fit(X_train, y_train, groups=groups)
+    search.fit(X_train, y_train, groups=groups) # hwa da el tuning by3ml el 24 3mlya
     tuning_seconds = perf_counter() - start
 
     start = perf_counter()
-    predictions = search.best_estimator_.predict(X_val)
+    predictions = search.best_estimator_.predict(X_val) #bnst5m a7sn hyperparameters 3la el validation set
     prediction_seconds = perf_counter() - start
     mse = float(mean_squared_error(y_val, predictions))
 
-    # Best MAE is chosen strictly from CV on training rows, not from validation.
+    # bn7faz a7san params w el CV scores w validation metrics
     results = {
         "experiment": "Random Forest Regressor - hyperparameter tuned",
         "task": "Predict ADR at booking creation",
         **metadata,
-        "preprocessing": "Person C Milestone 1: training-fold-only imputation, encoding, month transform and scaling",
         "search": {
             "method": "RandomizedSearchCV",
             "cv": "GroupKFold",

@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 from time import perf_counter
@@ -35,6 +36,8 @@ V3_FEATURES = [feature for feature in FEATURES if feature != "Country"]
 
 def load_tuned_results(metadata):
     experiments = {}
+
+    # bnt2aked en el tuning results compatible m3 el data
     for name, path in SOURCES.items():
         if not path.is_file():
             raise FileNotFoundError(f"Missing tuning results: {path.relative_to(PROJECT_ROOT)}")
@@ -70,6 +73,8 @@ def tuned_params(experiment):
     best = experiment["search"]["best_params"]
     if any(not key.startswith("regressor__") for key in best):
         raise ValueError("Unexpected hyperparameter names")
+
+    # bnshel regressor__ 3shan n3ady el params lel model
     return {key[len("regressor__"):]: value for key, value in best.items()}
 
 
@@ -83,7 +88,7 @@ def build_voter(experiments):
         )),
     ])
 
-    # Only XGBoost V3 excludes Country. RF and HGB retain all 20 features.
+    # XGBoost bs elly byshel Country mn el features
     xgb_preprocessor = build_adr_preprocessor()
     xgb_preprocessor.transformers = [
         (name, transformer, [column for column in columns if column != "Country"])
@@ -100,6 +105,7 @@ def build_voter(experiments):
         )),
     ])
 
+    # HGB by7tag dense data b3d el preprocessing
     hist = Pipeline([
         ("preprocessor", build_adr_preprocessor()),
         ("to_dense", FunctionTransformer(to_dense_array, validate=False)),
@@ -109,6 +115,7 @@ def build_voter(experiments):
         )),
     ])
 
+    # bn5od average el predictions mn el 3 models b equal weights
     return VotingRegressor(
         estimators=[
             ("random_forest_tuned_v1", rf),
@@ -136,13 +143,15 @@ def main():
     voter = build_voter(experiments)
 
     start = perf_counter()
+
+    # bn3eed training el 3 models b a7san hyperparameters
     voter.fit(X_train, y_train)
     training_seconds = round(perf_counter() - start, 2)
 
     predictions = voter.predict(X_val)
     validation_metrics = metrics(y_val, predictions)
 
-    # Record a diagnostic for input matches introduced by excluding Country.
+    # bn7seb overlap 3la el 19 features bta3 XGBoost
     train_hashes = set(pd.util.hash_pandas_object(X_train[V3_FEATURES], index=False).to_numpy())
     validation_hashes = pd.util.hash_pandas_object(X_val[V3_FEATURES], index=False).to_numpy()
     no_overlap = np.asarray([row_hash not in train_hashes for row_hash in validation_hashes])

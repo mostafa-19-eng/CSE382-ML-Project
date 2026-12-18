@@ -1,3 +1,4 @@
+
 import hashlib
 import json
 from pathlib import Path
@@ -22,28 +23,24 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "H2_cleaned_deduplicated.csv"
 RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "xgboost_tuning.json"
 
-# Change only this set to exclude other original features in future runs.
-# The CSV and the original feature list stay unchanged.
+
 DROP_FEATURES = {"Country"}
 MODEL_FEATURES = [name for name in FEATURES if name not in DROP_FEATURES]
 
-# Candidate values, NOT already-known best hyperparameters.
-# Keep the search broad enough to test different learning-rate/tree-count
-# combinations, depth, and data/feature sampling choices.
+
 PARAM_DISTRIBUTIONS = {
     "regressor__n_estimators": [200, 350, 500, 700, 1000],
     "regressor__max_depth": [4, 6, 8, 10],
     "regressor__learning_rate": [0.03, 0.05, 0.08, 0.12],
-    "regressor__subsample": [0.8, 0.9, 1.0],
-    "regressor__colsample_bytree": [0.75, 0.9, 1.0],
-    "regressor__min_child_weight": [1, 3, 6],
-    "regressor__reg_lambda": [0.5, 1.0, 3.0],
+    "regressor__subsample": [0.8, 0.9, 1.0],  # nesbet el rows
+    "regressor__colsample_bytree": [0.75, 0.9, 1.0],  # nesbet el features
+    "regressor__min_child_weight": [1, 3, 6],  # shorot el split
+    "regressor__reg_lambda": [0.5, 1.0, 3.0],  # penalty 3la leaf weights
 }
 
 N_ITER = 40
 CV_FOLDS = 3
-# Select the winner by MAE, just like Random Forest tuning. Report extra
-# metrics for diagnosis; they do not influence hyperparameter selection.
+
 SCORING = {
     "MAE": "neg_mean_absolute_error",
     "RMSE": "neg_root_mean_squared_error",
@@ -64,7 +61,7 @@ def load_regression_splits(data_path=DATA_PATH):
     X = df[FEATURES].copy()
     y = df[TARGET].copy()
 
-    # Hash only predictors (never ADR). Identical input vectors are grouped.
+    # el split 3la el 20 features el asleya
     groups = pd.util.hash_pandas_object(X, index=False).to_numpy()
 
     outer = GroupShuffleSplit(
@@ -82,6 +79,8 @@ def load_regression_splits(data_path=DATA_PATH):
             groups[development_idx],
         )
     )
+
+    # bnrg3 el local indices lel original indices
     train_idx = development_idx[local_train_idx]
     val_idx = development_idx[local_val_idx]
 
@@ -105,23 +104,24 @@ def load_regression_splits(data_path=DATA_PATH):
         "input_features": MODEL_FEATURES,
         "split_grouping_features": FEATURES,
     }
+
     return X.iloc[train_idx], X.iloc[val_idx], y.iloc[train_idx], y.iloc[val_idx], metadata
 
 
 def main():
     X_train, X_val, y_train, y_val, metadata = load_regression_splits()
-    # Preserve the original 20-feature row split to compare on the same rows.
-    # Model training and CV use only the selected feature columns.
+
+    # bnshil Country 3shan el model yeshtaghal b 19 features
     X_train = X_train[MODEL_FEATURES]
     X_val = X_val[MODEL_FEATURES]
 
-    # Group on the 19 ACTUAL model inputs so identical feature vectors
-    # cannot be split across the training CV folds.
+    # el motab2een fel 19 features yefdaloo sawa fel CV
     groups_train = pd.util.hash_pandas_object(X_train, index=False).to_numpy()
     cv = GroupKFold(n_splits=CV_FOLDS)
 
-    # Reuse the team's original preprocessing, excluding Country only here.
     preprocessor = build_adr_preprocessor()
+
+    # bnshil Country mn el preprocessor kaman
     preprocessor.transformers = [
         (name, transformer, [col for col in columns if col in MODEL_FEATURES])
         for name, transformer, columns in preprocessor.transformers
@@ -130,7 +130,7 @@ def main():
     model = Pipeline([
         ("preprocessor", preprocessor),
         ("regressor", XGBRegressor(
-            objective="reg:absoluteerror",
+            objective="reg:absoluteerror",  # training loss a2rab le MAE
             random_state=RANDOM_SEED,
             n_jobs=2,
             verbosity=0,
@@ -142,24 +142,28 @@ def main():
         param_distributions=PARAM_DISTRIBUTIONS,
         n_iter=N_ITER,
         scoring=SCORING,
-        refit="MAE",                 # Choose by training-only CV MAE.
+        refit="MAE",
         cv=cv,
-        n_jobs=1,                   # Avoid parallelism on top of XGBoost's n_jobs.
+        n_jobs=1,
         random_state=RANDOM_SEED,
         verbose=0,
         return_train_score=False,
-        error_score="raise",        # Surface errors rather than silently skipping.
+        error_score="raise",
     )
 
     print("XGBoost Tuned V3 — Country excluded", flush=True)
 
     start = perf_counter()
+
+    # 40 combinations x 3 folds w bn5tar a2al CV MAE
     search.fit(X_train, y_train, groups=groups_train)
+
     tuning_and_refit_seconds = perf_counter() - start
 
-    # The external validation rows are scored ONLY AFTER choosing parameters.
     start = perf_counter()
+
     predictions = search.best_estimator_.predict(X_val)
+
     validation_prediction_seconds = perf_counter() - start
 
     def score(actual, predicted):
@@ -173,20 +177,23 @@ def main():
 
     validation_metrics = score(y_val, predictions)
 
-    # The original 20-feature split may contain equal 19-feature vectors
-    # across training/validation. Record this issue without touching final test.
+    # bn7seb el overlap b3d ma shelna Country
     train_vectors = set(groups_train)
     validation_vectors = pd.util.hash_pandas_object(X_val, index=False).to_numpy()
     new_vector_mask = np.array([v not in train_vectors for v in validation_vectors])
+
     overlap_count = int((~new_vector_mask).sum())
+
+    # metrics 3la el validation elly mafihash shared inputs
     clean_metrics = (
         score(y_val.iloc[new_vector_mask], predictions[new_vector_mask])
         if new_vector_mask.any() else None
     )
 
-    # Show the top five candidates by CV MAE, not by validation performance.
+    # a7san 5 combinations 7asab CV MAE
     ordered_indices = np.argsort(search.cv_results_["rank_test_MAE"])[:5]
     top_candidates = []
+
     for i in ordered_indices:
         top_candidates.append({
             "cv_rank": int(search.cv_results_["rank_test_MAE"][i]),
@@ -196,6 +203,7 @@ def main():
         })
 
     best_index = search.best_index_
+
     results = {
         "experiment": "XGBoost Regressor - MAE-focused hyperparameter tuning V3 (no Country)",
         "task": "Predict ADR at booking creation",
@@ -236,14 +244,17 @@ def main():
     }
 
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+
     RESULTS_PATH.write_text(
         json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
     for name, value in validation_metrics.items():
         print(f"{name}: {value}")
+
     if overlap_count:
         print(f"Note: {overlap_count} validation rows share the same 19-feature inputs as training; see JSON for overlap-free metrics.")
+
     print(f"Saved: {RESULTS_PATH.relative_to(PROJECT_ROOT)}")
 
 

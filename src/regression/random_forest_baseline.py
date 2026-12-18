@@ -1,3 +1,4 @@
+
 import hashlib
 import json
 from pathlib import Path
@@ -10,6 +11,8 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 
+# bngeb el data wbn7dd 3ayzen n3ml eh
+
 from src.regression.regressionbaseline import (
     FEATURES,
     RANDOM_SEED,
@@ -17,35 +20,47 @@ from src.regression.regressionbaseline import (
     build_adr_preprocessor,
 )
 
+ # da el path bta3 el data w el output file
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "H2_cleaned_deduplicated.csv"
 RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "random_forest_baseline.json"
 
+# hena by2ra el data w by3mlhom data frame
 
 def load_regression_splits(data_path=DATA_PATH):
     """Return immutable split indices, with the final test set never scored here."""
     df = pd.read_csv(data_path)
+
+    # hena byt2aked en kol el features mogodda
+
     missing = sorted(set(FEATURES + [TARGET]) - set(df.columns))
     if missing:
         raise ValueError(f"Required columns missing: {missing}")
+    # bytaked en el target mafeesh feh missing values
+    #l2an e7na bn3ml supervised wlazem ykon 3andna el real price
     if df[TARGET].isna().any():
         raise ValueError("ADR has missing values; review the cleaning step.")
+    # hena byfsl el features w el targets
+    X = df[FEATURES].copy() 
+    y = df[TARGET].copy()  #bya5od el adr
 
-    X = df[FEATURES].copy()
-    y = df[TARGET].copy()
-    # Group by the inputs, not by ADR. Identical feature vectors cannot
-    # appear on both sides of any supervised split.
+    # msh 3ayzen elly mottabken yd5lo f kza haga fbngm3ohm
     groups = pd.util.hash_pandas_object(X, index=False).to_numpy()
-
+    # by2asm el data 
     outer = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=RANDOM_SEED)
-    development_idx, test_idx = next(outer.split(X, y, groups))
-
+    development_idx, test_idx = next(outer.split(X, y, groups)) # fasel el dev 3la el final test
+    #bna5od elly fadel wn2asem tany
     inner = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=RANDOM_SEED)
+    # bygeb el dev bs msh el train
     local_train_idx, local_val_idx = next(inner.split(
         X.iloc[development_idx], y.iloc[development_idx], groups[development_idx]
     ))
+
     train_idx = development_idx[local_train_idx]
     val_idx = development_idx[local_val_idx]
+    
+    # bnt2aked en elt2asema s7 mfesh tekrar aw keda
 
     assert len(set(groups[train_idx]) & set(groups[val_idx])) == 0
     assert len(set(groups[train_idx]) & set(groups[test_idx])) == 0
@@ -66,22 +81,24 @@ def load_regression_splits(data_path=DATA_PATH):
         "final_test_evaluated": False,
         "input_features": FEATURES,
     }
+
     return X.iloc[train_idx], X.iloc[val_idx], y.iloc[train_idx], y.iloc[val_idx], metadata
 
 
 def main():
     X_train, X_val, y_train, y_val, metadata = load_regression_splits()
 
-    # Untuned model; only random seed and CPU parallelism are specified.
+    
     model = Pipeline([
         ("preprocessor", build_adr_preprocessor()),
         ("regressor", RandomForestRegressor(random_state=RANDOM_SEED, n_jobs=2)),
     ])
 
-    start = perf_counter()
+    # hena bn2olo et3lm torbot ben el data wel s3r
+    start = perf_counter() # bysgl el w2at abl tdreeb 'mlosh lazma sa3a bs'
     model.fit(X_train, y_train)
     training_seconds = perf_counter() - start
-
+    # hena by3ml prediction 3la el validation set w by7seb el mse
     start = perf_counter()
     predictions = model.predict(X_val)
     prediction_seconds = perf_counter() - start
@@ -91,7 +108,6 @@ def main():
         "experiment": "Random Forest Regressor - baseline (untuned)",
         "task": "Predict ADR at booking creation",
         **metadata,
-        "preprocessing": "Person C Milestone 1: train-only imputation, encoding, month transform and scaling",
         "model_parameters": {
             "n_estimators": 100,
             "max_depth": None,

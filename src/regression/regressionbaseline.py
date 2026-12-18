@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 
@@ -35,46 +36,50 @@ FEATURES = NUMERICAL + CATEGORICAL + BINARY + CYCLICAL
 
 
 def build_adr_preprocessor():
-    """Task-specific equivalent of Person B's ColumnTransformer (exclude ADR)."""
-    return ColumnTransformer([
-        ('num', Pipeline([
+    """Return a ColumnTransformer that preprocesses the ADR regression features."""
+     
+    return ColumnTransformer([                 
+        ('num', Pipeline([                  #bn3od bel median
             ('imputer', SimpleImputer(strategy='median')),
             ('scaler', StandardScaler()),
         ]), NUMERICAL),
-        ('cat', Pipeline([
+        ('cat', Pipeline([               #bn3od bel most frequent w b3d kda n5ly all number
             ('imputer', SimpleImputer(strategy='most_frequent')),
             ('encoder', OneHotEncoder(handle_unknown='ignore')),
         ]), CATEGORICAL),
         ('bin', SimpleImputer(strategy='most_frequent'), BINARY),
         ('month', Pipeline([
-            ('imputer', SimpleImputer(strategy='most_frequent')),
-            ('cyclical', FunctionTransformer(encode_month, validate=False)),
+            ('imputer', SimpleImputer(strategy='most_frequent')),   
+            ('cyclical', FunctionTransformer(encode_month, validate=False)),     # bnfhmo el far2 zy lw 12 1 da 1 msh 11
         ]), CYCLICAL),
     ])
 
 
 def run():
+       
     df = pd.read_csv(DATA_PATH)
-    missing = sorted(set(FEATURES + [TARGET]) - set(df.columns))
+    missing = sorted(set(FEATURES + [TARGET]) - set(df.columns))  
     if missing:
-        raise ValueError(f'Missing required dataset columns: {missing}')
+        raise ValueError(f'Missing required dataset columns: {missing}') 
     if df[TARGET].isna().any():
         raise ValueError('ADR contains missing labels. Review cleaning first.')
 
+    # X el features w y el ADR el 7a2e2y
     X = df[FEATURES].copy()
     y = df[TARGET].copy()
 
-    # Group solely by the 20 input attributes, not the ADR target. This avoids
-    # identical X appearing on both sides of a split without deleting bookings.
+    # bn3ml hash 3shan el rows el motab2a tefdal sawa
     groups = pd.util.hash_pandas_object(X, index=False).to_numpy()
     holdout_split = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=RANDOM_SEED)
     dev_idx, test_idx = next(holdout_split.split(X, y, groups))
 
-    # Within dev, reserve validation. 20% here applies to groups, not rows.
     valid_split = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=RANDOM_SEED)
     train_local, valid_local = next(valid_split.split(X.iloc[dev_idx], y.iloc[dev_idx], groups[dev_idx]))
+
+    # bnrg3 el local indices lel original indices
     train_idx, valid_idx = dev_idx[train_local], dev_idx[valid_local]
 
+    # bnt2aked mafesh shared hashes ben el splits
     assert len(set(groups[train_idx]) & set(groups[valid_idx])) == 0
     assert len(set(groups[train_idx]) & set(groups[test_idx])) == 0
     assert len(set(groups[valid_idx]) & set(groups[test_idx])) == 0
@@ -84,9 +89,12 @@ def run():
         ('preprocessor', build_adr_preprocessor()),
         ('regressor', LinearRegression()),  # untuned baseline
     ])
+
+    # bntrain 3la train w bn2ayes el performance 3la validation
     model.fit(X.iloc[train_idx], y.iloc[train_idx])
     pred = model.predict(X.iloc[valid_idx])
     mse = mean_squared_error(y.iloc[valid_idx], pred)
+
     results = {
         'status': 'provisional; cleaning and feature availability require team sign-off',
         'task': 'ADR regression, at booking creation',
