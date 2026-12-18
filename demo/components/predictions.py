@@ -1,7 +1,24 @@
 """Render only values returned for the submitted snapshot."""
 from html import escape
+from math import isfinite
+from numbers import Real
 import streamlit as st
 from .booking import TASKS, LABELS
+
+
+# Descriptions of the archived optimized K-Means profiles.
+CLUSTER_MEANINGS = {
+    0: "Longer stays booked further in advance",
+    1: "Short stays booked closer to arrival",
+    2: "Short stays by returning guests, often through the corporate segment",
+}
+
+
+CLUSTER_TITLES = {
+    0: "Advance-Planned Stays",
+    1: "Short-Notice Stays",
+    2: "Returning Corporate Guests",
+}
 
 
 def message(row):
@@ -11,9 +28,16 @@ def message(row):
                 row["status"], row.get("error","Check the booking inputs."))
 
 
+def historical_metric(metrics, key, label, decimals):
+    value = metrics.get(key) if isinstance(metrics, dict) else None
+    if isinstance(value, Real) and isfinite(value):
+        return f"{label} · {value:.{decimals}f}"
+    return ""
+
+
 def card(task, row, focus):
     ev = row.get("evaluation", {})
-    detail = metric = ""
+    detail = metric = explanation = title = ""
     if row["status"] != "ok":
         value = {"invalid":"Check inputs","unavailable":"Unavailable","failed":"Failed",
                  "analysis_only":"Analysis only"}[row["status"]]
@@ -22,22 +46,29 @@ def card(task, row, focus):
         value = f"{row['adr']:.2f} ADR"
         detail = f"{row['nights']} nights · Estimated cost {row['accommodation_cost']:.2f}"
         if ev:
-            metric = f"Historical validation MAE · {ev['validation']['MAE']:.2f}"
+            metric = historical_metric(ev["validation"], "MAE", "Historical validation MAE", 2)
     elif task == "classification":
         value = "Canceled" if row["canceled"] else "Not canceled"
         detail = f"{row['probability']:.2%} cancellation probability"
         if ev:
-            metric = f"Historical {ev['split']} F1 · {ev['metrics']['f1']:.3f}"
+            metric = historical_metric(ev["metrics"], "f1", f"Historical {ev['split']} F1", 3)
     else:
         value = f"Cluster {row['cluster']}"
+        cluster_title = CLUSTER_TITLES.get(row["cluster"])
+        if cluster_title:
+            title = f"<div><b>{escape(cluster_title)}</b></div>"
         if "profile" in row:
             p = row["profile"]
             detail = f"{p['bookings']:,} bookings · {p['share_pct']:.1f}% of bookings"
             metric = f"Top market · {p['top_market_segment']}"
+            meaning = CLUSTER_MEANINGS.get(row["cluster"])
+            if meaning and row.get("interpretation"):
+                explanation = (f'<div><b>Typical booking</b><br>{escape(meaning)}. '
+                               f'{escape(row["interpretation"])}</div>')
     st.html(f'''<article class="prediction {task} {'focused' if task==focus else ''}">
-        <header>{TASKS[task]}</header><strong>{escape(value)}</strong>
+        <header>{TASKS[task]}</header>{title}<strong>{escape(value)}</strong>
         <div>{escape(detail)}</div><small>{escape(row['display'])}</small>
-        <small>{escape(metric)}</small></article>''')
+        <small>{escape(metric)}</small>{explanation}</article>''')
 
 
 def comparison(task, row):
@@ -62,8 +93,6 @@ def render(report, focus):
     for warning in dict.fromkeys(report["warnings"]):
         if "unavailable (" not in warning:
             st.warning(warning)
-    if "interpretation" in rows["clustering"]:
-        st.write(rows["clustering"]["interpretation"])
     groups = [(task,row) for task,row in rows.items() if row["comparisons"]]
     if groups:
         st.subheader("Same-booking comparison", anchor=False)

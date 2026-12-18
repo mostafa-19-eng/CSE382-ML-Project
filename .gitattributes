@@ -1,0 +1,4 @@
+# The artifact manifests and the development example require this CSV's original bytes.
+data/H2_cleaned_deduplicated.csv text eol=lf
+# Expand the submitted source revision when Git archives an approved commit.
+README.md export-subst

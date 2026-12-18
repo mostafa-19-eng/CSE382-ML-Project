@@ -1,0 +1,27 @@
+{
+  "checked_configuration": {
+    "regression": "hybrid",
+    "classification": "hgb",
+    "clustering": "kmeans"
+  },
+  "manual": {
+    "fields": 23,
+    "analyze_calls": 1,
+    "adr": 236.4738523036265,
+    "nights": 6,
+    "accommodation_cost": 1418.843113821759,
+    "canceled": false,
+    "cancellation_probability": 0.002804102067868978,
+    "cluster": 0,
+    "comparisons": [
+      "voting",
+      "dt"
+    ]
+  },
+  "separate_partial": {
+    "analyze_calls": 1,
+    "classification": "Enter the known booked ADR.",
+    "adr": 129.28366590482398,
+    "cluster": 0
+  }
+}
