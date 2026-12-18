@@ -1,0 +1,89 @@
+{
+  "experiment": "VotingRegressor V2 - equal weights with XGBoost Tuned V3",
+  "task": "Predict ADR at booking creation",
+  "dataset": "data/H2_cleaned_deduplicated.csv",
+  "dataset_sha256": "8822dad045ee42f404534c0531656d52e53eeea654552a24df50a66d975226da",
+  "rows": {
+    "total": 52145,
+    "training": 33415,
+    "validation": 8333,
+    "reserved_final_test_not_evaluated": 10397
+  },
+  "split_method": "Two-stage GroupShuffleSplit on ADR input-feature hashes",
+  "random_seed": 42,
+  "final_test_evaluated": false,
+  "input_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "model_versions": [
+    "random_forest_tuned_v1",
+    "xgboost_tuned_v3",
+    "hist_gradient_boosting_tuned_v1"
+  ],
+  "weights": [
+    1,
+    1,
+    1
+  ],
+  "xgboost_v3_input_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "source_result_files": {
+    "random_forest_tuned_v1": "outputs/phase2/random_forest_tuning.json",
+    "xgboost_tuned_v3": "outputs/phase2/xgboost_tuning.json",
+    "hist_gradient_boosting_tuned_v1": "outputs/phase2/hist_gradient_boosting_tuning.json"
+  },
+  "member_hist_note": "Member HGB V1 parameters transferred from GitHub and refitted on this training split; original scores from a different dataset are not compared.",
+  "validation_metrics": {
+    "MAE": 9.9178,
+    "MSE": 257.6251,
+    "RMSE": 16.0507,
+    "R2": 0.8353
+  },
+  "validation_rows_with_19_feature_train_overlap": 603,
+  "validation_metrics_without_overlap": {
+    "MAE": 10.1644,
+    "MSE": 266.3818,
+    "RMSE": 16.3212,
+    "R2": 0.8334
+  },
+  "training_seconds": 96.28,
+  "note": "Final test untouched; repeated validation use means scores are exploratory."
+}

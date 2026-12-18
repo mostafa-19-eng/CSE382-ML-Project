@@ -1,5 +1,5 @@
 {
-  "experiment": "XGBoost Regressor - baseline (untuned)",
+  "experiment": "XGBoost Regressor - baseline feature variant (no Country)",
   "task": "Predict ADR at booking creation",
   "dataset": "data/H2_cleaned_deduplicated.csv",
   "dataset_sha256": "8822dad045ee42f404534c0531656d52e53eeea654552a24df50a66d975226da",
@@ -25,6 +25,27 @@
     "PreviousCancellations",
     "PreviousBookingsNotCanceled",
     "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth"
+  ],
+  "split_grouping_features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "Meal",
     "Country",
     "MarketSegment",
     "DistributionChannel",
@@ -33,6 +54,9 @@
     "CustomerType",
     "IsRepeatedGuest",
     "ArrivalDateMonth"
+  ],
+  "excluded_features": [
+    "Country"
   ],
   "preprocessing": "Person C Milestone 1: train-only imputation, encoding, month transform and scaling",
   "xgboost_version": "2.1.4",
@@ -43,12 +67,19 @@
     "remaining_parameters": "XGBoost defaults"
   },
   "validation_metrics": {
-    "MAE": 11.6529,
-    "MSE": 300.108,
-    "RMSE": 17.3236,
-    "R2": 0.8082
+    "MAE": 11.4163,
+    "MSE": 298.6653,
+    "RMSE": 17.2819,
+    "R2": 0.8091
   },
-  "training_seconds": 0.45,
-  "prediction_seconds": 0.07,
-  "note": "Preliminary baseline; keep final test untouched until model selection is finished."
+  "validation_rows_with_training_input_overlap": 603,
+  "validation_metrics_without_shared_feature_vectors": {
+    "MAE": 11.5695,
+    "MSE": 304.8503,
+    "RMSE": 17.46,
+    "R2": 0.8094
+  },
+  "training_seconds": 0.46,
+  "prediction_seconds": 0.05,
+  "note": "No-Country baseline variant: original 20-feature split retained for paired comparisons. Validation overlap on 19 features is reported separately; final test is untouched."
 }

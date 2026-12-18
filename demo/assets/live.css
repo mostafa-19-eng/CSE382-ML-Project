@@ -1,0 +1,40 @@
+.stMainBlockContainer:has(.st-key-analyze) {padding-top:2.4rem; max-width:1210px}
+.st-key-stay, .st-key-models {background:var(--side); border-color:var(--line); border-radius:16px}
+.st-key-stay [data-baseweb="select"] > div, .st-key-stay [data-baseweb="input"],
+.st-key-models [data-baseweb="select"] > div, .st-key-stay [data-testid="stDateInput"] > div {
+  background:var(--card); border-color:var(--line)
+}
+.st-key-stay strong, .st-key-models strong {font-size:17px}
+.st-key-models .stMarkdown p:not(:has(strong)) {color:var(--muted);font-size:14px}
+.st-key-analyze button {min-height:50px; color:var(--night); border-radius:12px}
+.st-key-analyze button p {font-weight:700; font-size:17px}
+.regression {--tone:var(--teal)}
+.classification {--tone:var(--blue)}
+.clustering {--tone:var(--purple)}
+.prediction,.compare {background:var(--card); border:1px solid var(--line); border-radius:16px; padding:21px}
+.prediction {border-top:3px solid var(--tone);min-height:232px}
+.prediction.focused {border-color:var(--tone)}
+.prediction header,.compare h4 {font-size:16px; font-weight:650; color:var(--tone)}
+.prediction strong {display:block; margin:13px 0 4px; font-size:clamp(23px,2vw,31px);letter-spacing:-.03em}
+.prediction div {font-size:15px; min-height:55px; overflow-wrap:anywhere}
+.prediction small {display:block;color:var(--muted);font-size:14px;line-height:1.6}
+.compare div {display:flex;justify-content:space-between;gap:10px; padding:12px 0;border-top:1px solid var(--line); font-size:14px}
+.compare b {text-align:right;font-weight:600;color:var(--tone)}
+@media(max-width:740px) {
+ .stMainBlockContainer:has(.st-key-analyze) {padding-top:3.5rem}
+ .prediction {min-height:0}
+ .prediction div {min-height:0;margin-bottom:12px}
+ .compare div {flex-direction:column;gap:2px}
+ .compare b {text-align:left}
+}
+.st-key-stay [data-testid="stNumberInputContainer"] {
+  background:var(--card); border:1px solid var(--line); border-radius:9px
+}
+.st-key-stay [data-testid="stNumberInputContainer"]:focus-within {border-color:var(--teal)}
+.st-key-stay [data-testid="stNumberInputContainer"] button {background:var(--card)}
+.st-key-models [class*="st-key-task_"] {padding-top:5px;border-top:3px solid transparent}
+@media(min-width:741px) {
+  .st-key-stay [data-testid="stHorizontalBlock"] {align-items:end}
+}
+.st-key-models [data-baseweb="tag"] {background:var(--active);color:var(--teal);max-width:100%}
+.st-key-models [data-baseweb="tag"] span {max-width:none;color:var(--ink)}

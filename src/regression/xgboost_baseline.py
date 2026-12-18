@@ -11,16 +11,21 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 
-from src.regressionbaseline import (
+from src.regression.regressionbaseline import (
     FEATURES,
     RANDOM_SEED,
     TARGET,
     build_adr_preprocessor,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "H2_cleaned_deduplicated.csv"
+# Keep the original 20-feature baseline JSON untouched.
 RESULTS_PATH = PROJECT_ROOT / "outputs" / "phase2" / "xgboost_baseline.json"
+
+# Change this set to try different subsets of the original features.
+DROP_FEATURES = {"Country"}
+MODEL_FEATURES = [feature for feature in FEATURES if feature not in DROP_FEATURES]
 
 
 def load_regression_splits(data_path=DATA_PATH):
@@ -106,18 +111,28 @@ def main():
 
     X_train, X_val, y_train, y_val, metadata = load_regression_splits()
 
+    # Keep the original 20-feature split; use 19 features for the model.
+    X_train = X_train[MODEL_FEATURES]
+    X_val = X_val[MODEL_FEATURES]
+    metadata["split_grouping_features"] = FEATURES
+    metadata["input_features"] = MODEL_FEATURES
+
+    # Reuse the team's original preprocessing without changing its source.
+    preprocessor = build_adr_preprocessor()
+    preprocessor.transformers = [
+        (name, transformer, [col for col in columns if col in MODEL_FEATURES])
+        for name, transformer, columns in preprocessor.transformers
+    ]
+
     # XGBoost baseline: model defaults, no hyperparameter search.
     model = Pipeline([
-        ("preprocessor", build_adr_preprocessor()),
+        ("preprocessor", preprocessor),
         ("regressor", XGBRegressor(
             objective="reg:squarederror",
             random_state=RANDOM_SEED,
             n_jobs=2
         )),
     ])
-
-    print("Starting XGBoost Baseline training...", flush=True)
-    print(f"Training rows: {len(X_train)}; validation rows: {len(X_val)}", flush=True)
 
     start = perf_counter()
 
@@ -133,12 +148,19 @@ def main():
 
     mse = float(mean_squared_error(y_val, predictions))
 
+    # The original split was grouped on 20 features. After dropping Country,
+    # some validation inputs may match training inputs on the remaining 19.
+    train_groups = set(pd.util.hash_pandas_object(X_train, index=False).to_numpy())
+    val_groups = pd.util.hash_pandas_object(X_val, index=False).to_numpy()
+    overlap_free = np.array([group not in train_groups for group in val_groups])
+
     results = {
-        "experiment": "XGBoost Regressor - baseline (untuned)",
+        "experiment": "XGBoost Regressor - baseline feature variant (no Country)",
         "task": "Predict ADR at booking creation",
 
         **metadata,
 
+        "excluded_features": sorted(DROP_FEATURES),
         "preprocessing": "Person C Milestone 1: train-only imputation, encoding, month transform and scaling",
 
         "xgboost_version": xgboost.__version__,
@@ -160,10 +182,20 @@ def main():
             ),
         },
 
+        "validation_rows_with_training_input_overlap": int((~overlap_free).sum()),
+        "validation_metrics_without_shared_feature_vectors": (
+            {
+                "MAE": round(float(mean_absolute_error(y_val.iloc[overlap_free], predictions[overlap_free])), 4),
+                "MSE": round(float(mean_squared_error(y_val.iloc[overlap_free], predictions[overlap_free])), 4),
+                "RMSE": round(float(np.sqrt(mean_squared_error(y_val.iloc[overlap_free], predictions[overlap_free]))), 4),
+                "R2": round(float(r2_score(y_val.iloc[overlap_free], predictions[overlap_free])), 4),
+            }
+            if overlap_free.any() else None
+        ),
         "training_seconds": round(training_seconds, 2),
         "prediction_seconds": round(prediction_seconds, 2),
 
-        "note": "Preliminary baseline; keep final test untouched until model selection is finished.",
+        "note": "No-Country baseline variant: original 20-feature split retained for paired comparisons. Validation overlap on 19 features is reported separately; final test is untouched.",
     }
 
     RESULTS_PATH.parent.mkdir(
@@ -176,11 +208,8 @@ def main():
         encoding="utf-8"
     )
 
-    print(json.dumps(results, indent=2))
-
-    print(
-        f"\nSaved results to: {RESULTS_PATH.relative_to(PROJECT_ROOT)}"
-    )
+    for metric, value in results["validation_metrics"].items():
+        print(f"{metric}: {value}")
 
 
 if __name__ == "__main__":

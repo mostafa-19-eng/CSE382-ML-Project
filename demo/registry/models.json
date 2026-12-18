@@ -1,0 +1,28 @@
+{
+  "official": {"regression":"hybrid","classification":null,"clustering":null},
+  "provisional": {"classification":"hgb","clustering":"kmeans"},
+  "regression": {
+    "hybrid":{"display":"Hybrid Residual","experiment":"hybrid_residual_model","final":"Hybrid Residual"},
+    "voting":{"display":"Voting Regressor","experiment":"voting_regressor","final":"VotingRegressor"},
+    "xgb":{"display":"XGBoost tuned V3","experiment":"xgboost_tuning","final":"XGBoost","member":"xgboost_tuned_v3","schema":"xgb_features"},
+    "rf":{"display":"Random Forest tuned V1","experiment":"random_forest_tuning","final":"Random Forest","member":"random_forest_tuned_v1"},
+    "hist":{"display":"HistGradientBoosting tuned V1","experiment":"hist_gradient_boosting_tuning","final":"HistGradientBoosting","member":"hist_gradient_boosting_tuned_v1"}
+  },
+  "classification": {
+    "dt":{"display":"Decision Tree tuned"},
+    "mlp":{"display":"MLP tuned"},
+    "hgb":{"display":"HistGradientBoosting tuned"}
+  },
+  "clustering": {
+    "kmeans":{"display":"Optimized K-Means","artifact":"kmeans"},
+    "agglomerative":{"display":"Agglomerative Clustering"},
+    "dbscan":{"display":"DBSCAN"}
+  },
+  "transformations": {
+    "original":{"display":"Original Features"},
+    "pca_90":{"display":"PCA 90%"},
+    "pca_95":{"display":"PCA 95%","artifact":"pca_95"},
+    "pca_99":{"display":"PCA 99%"},
+    "lda":{"display":"LDA","artifact":"lda"}
+  }
+}
