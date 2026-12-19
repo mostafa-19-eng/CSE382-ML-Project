@@ -1,0 +1,68 @@
+{
+  "criterion": "mean 5-fold CV ROC-AUC (tuned, training data)",
+  "tie_margin": 0.003,
+  "tie_break": "lower single-fit seconds",
+  "models": [
+    {
+      "key": "dt",
+      "model": "Decision Tree",
+      "artifact": "classification_dt_tuned.pkl",
+      "baseline_cv_roc_auc": 0.731388647320274,
+      "tuned_cv_roc_auc": 0.866349171901026,
+      "tuned_cv_roc_auc_std": 0.004003396910088602,
+      "training_rows": 41716,
+      "fit_seconds": 2.6653733253479004,
+      "search_seconds": 89.28766798973083
+    },
+    {
+      "key": "mlp",
+      "model": "MLP",
+      "artifact": "classification_mlp_tuned.pkl",
+      "baseline_cv_roc_auc": 0.8786580477847735,
+      "tuned_cv_roc_auc": 0.8837496905146459,
+      "tuned_cv_roc_auc_std": 0.005480872799859836,
+      "training_rows": 41716,
+      "fit_seconds": 52.56636023521423,
+      "search_seconds": 960.9920401573181
+    },
+    {
+      "key": "hgb",
+      "model": "HistGradientBoosting",
+      "artifact": "classification_hgb_tuned.joblib",
+      "baseline_cv_roc_auc": 0.8881340003447915,
+      "tuned_cv_roc_auc": 0.8904645222312165,
+      "tuned_cv_roc_auc_std": 0.0032991134165973423,
+      "training_rows": 33372,
+      "fit_seconds": 18.25764865875244,
+      "search_seconds": 494.16053509991616
+    }
+  ],
+  "selected": {
+    "key": "hgb",
+    "model": "HistGradientBoosting",
+    "artifact": "classification_hgb_tuned.joblib",
+    "baseline_cv_roc_auc": 0.8881340003447915,
+    "tuned_cv_roc_auc": 0.8904645222312165,
+    "tuned_cv_roc_auc_std": 0.0032991134165973423,
+    "training_rows": 33372,
+    "fit_seconds": 18.25764865875244,
+    "search_seconds": 494.16053509991616
+  },
+  "final_test": {
+    "model": "HistGradientBoosting",
+    "rows": 10429,
+    "metrics": {
+      "accuracy": 0.8160897497363122,
+      "precision": 0.7178130511463845,
+      "recall": 0.6454170631144941,
+      "f1": 0.6796927187708751,
+      "roc_auc": 0.8874881065651762,
+      "confusion_matrix": {
+        "tn": 6476,
+        "fp": 800,
+        "fn": 1118,
+        "tp": 2035
+      }
+    }
+  }
+}

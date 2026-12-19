@@ -31,7 +31,7 @@ def _pipeline(clf):
 
 def _evaluate(model, X_test, y_test, label, stage):
     y_pred = model.predict(X_test)
-    y_prob = model.predict_proba(X_test)[:, 1]
+    y_prob = model.predict_proba(X_test)[:, 1]  # return all rows of column 1 (column of cancelled booking probability)
     metrics = {
         "accuracy": float(accuracy_score(y_test, y_pred)),
         "precision": float(precision_score(y_test, y_pred)),
@@ -39,12 +39,12 @@ def _evaluate(model, X_test, y_test, label, stage):
         "f1": float(f1_score(y_test, y_pred)),
         "roc_auc": float(roc_auc_score(y_test, y_prob)),
     }
-    tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()
+    tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel() # .ravel() flattens the 2 by 2 array into 1D array
     metrics["confusion_matrix"] = {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)}
     for key, value in metrics.items():
         print(f"{key:>16}: {value}")
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True) # it creates output folder and any misssing parent folder if it doesnt exist 
     ConfusionMatrixDisplay.from_predictions(y_test, y_pred, cmap="Blues")
     plt.title(f"{label} {stage} - confusion matrix")
     plt.savefig(OUT_DIR / f"{label}_confusion_matrix_{stage}.png", dpi=150, bbox_inches="tight")
@@ -127,7 +127,7 @@ def run_tuned(label, name, make_clf, param_grid):
 
 
 def main(label, name, make_clf, param_grid):
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser()      # python -m src.classification_mlp --stage tuned
     parser.add_argument("--stage", choices=["baseline", "tuned", "both"], default="both")
     args = parser.parse_args()
     if args.stage in ("baseline", "both"):

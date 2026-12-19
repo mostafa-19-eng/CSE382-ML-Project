@@ -1,0 +1,60 @@
+{
+  "note": "CV ROC-AUC on training rows only; test set not used. Fit times depend on the machine, only ratios are meaningful.",
+  "drop_columns": {
+    "dt_all27": {
+      "roc_auc_mean": 0.866349171901026,
+      "roc_auc_std": 0.004003396910088602,
+      "fit_seconds_per_fold": 1.259068536758423
+    },
+    "dt_drop_DaysInWaitingList": {
+      "roc_auc_mean": 0.8662178257733505,
+      "roc_auc_std": 0.004275858542680345,
+      "fit_seconds_per_fold": 1.1771626949310303
+    },
+    "dt_drop_TotalOfSpecialRequests": {
+      "roc_auc_mean": 0.8275866516332039,
+      "roc_auc_std": 0.00561834624858501,
+      "fit_seconds_per_fold": 1.0408748626708983
+    },
+    "dt_drop_RequiredCarParkingSpaces": {
+      "roc_auc_mean": 0.8567199746683958,
+      "roc_auc_std": 0.0054085759175555425,
+      "fit_seconds_per_fold": 1.2253374576568603
+    },
+    "dt_drop_ADR": {
+      "roc_auc_mean": 0.866672912248562,
+      "roc_auc_std": 0.004664148238374991,
+      "fit_seconds_per_fold": 1.2226384639739991
+    },
+    "dt_drop_DepositType": {
+      "roc_auc_mean": 0.8639866156921572,
+      "roc_auc_std": 0.003988651607659952,
+      "fit_seconds_per_fold": 1.4632117748260498
+    },
+    "dt_drop_five": {
+      "roc_auc_mean": 0.8201782345053937,
+      "roc_auc_std": 0.005115342568999461,
+      "fit_seconds_per_fold": 1.667454767227173
+    },
+    "mlp_all27": {
+      "roc_auc_mean": 0.8837496973263743,
+      "roc_auc_std": 0.005480866641121795,
+      "fit_seconds_per_fold": 67.51236701011658
+    },
+    "mlp_drop_five": {
+      "roc_auc_mean": 0.8369677072086436,
+      "roc_auc_std": 0.00564807080113241,
+      "fit_seconds_per_fold": 50.856680393218994
+    },
+    "hgb_all27": {
+      "roc_auc_mean": 0.8904645222312165,
+      "roc_auc_std": 0.0032991134165973423,
+      "fit_seconds_per_fold": 26.41791138648987
+    },
+    "hgb_drop_five": {
+      "roc_auc_mean": 0.844720466185785,
+      "roc_auc_std": 0.0027708703722046962,
+      "fit_seconds_per_fold": 23.426546001434325
+    }
+  }
+}
