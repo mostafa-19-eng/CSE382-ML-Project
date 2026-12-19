@@ -28,12 +28,12 @@ FIVE = ["DaysInWaitingList", "TotalOfSpecialRequests", "RequiredCarParkingSpaces
         "ADR", "DepositType"]
 WIDTHS = [(256, 128), (512, 256), (1024, 512)]
 
-
+# loads the parameters of the tuned models 
 def _params(name):
     with open(OUT_DIR / f"classification_{name}_tuning.json") as f:
         return {k.replace("clf__", ""): v for k, v in json.load(f)["best_params"].items()}
 
-
+ # copy of the preprocessed data but with the removed columns
 def without(pre, drop):
     """Copy of the preprocessor with the given columns removed from every branch."""
     pre = clone(pre)
@@ -76,7 +76,7 @@ def hgb_pipe(drop):
 def run_drop():
     res = {}
     X, _, y, _ = load_own_splits()
-    print("\n== Drop columns: DT (our split, unshuffled 5-fold) ==")
+    print("\n== Drop columns: DT (our 3split, unshuffled 5-fold) ==")
     res["dt_all27"] = cv_auc(dt_pipe([]), X, y, 5, "DT all 27")
     for c in FIVE:
         res[f"dt_drop_{c}"] = cv_auc(dt_pipe([c]), X, y, 5, f"DT drop {c}")
@@ -91,7 +91,7 @@ def run_drop():
     res["hgb_drop_five"] = cv_auc(hgb_pipe(FIVE), Xb, yb, cvb, "HGB drop all five")
     return res
 
-
+ # tries the wider widths of the neural network(the widths are stored in WIDTHS)
 def run_wide():
     X, _, y, _ = load_own_splits()
     print("\n== Wider MLP (our split, unshuffled 5-fold) ==")

@@ -1,6 +1,7 @@
 """Three-model comparison, selection by mean 5-fold CV ROC-AUC, and one-time final test."""
 import argparse
 import json
+from os import close
 
 import joblib
 
@@ -54,7 +55,9 @@ def build_rows():
         })
     return rows
 
-
+   # select the dictionary with the max cv-roc-auc """
+  # gets all the models in the margin and store it in close"""
+  # returns the min of close in the refit time (chosen) and all the models in the margin(close) """
 def select(rows):
     top = max(r["tuned_cv_roc_auc"] for r in rows)
     close = [r for r in rows if top - r["tuned_cv_roc_auc"] <= TIE_MARGIN]
