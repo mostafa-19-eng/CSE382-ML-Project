@@ -1,5 +1,3 @@
-"""Run all Phase 2 models, collect individual runs, or view the saved results."""
-
 import argparse
 import json
 
@@ -24,6 +22,7 @@ MODEL_MODULES = [kmeans_baseline, kmeans_tuning, agglomerative_baseline, agglome
                  dbscan_baseline, dbscan_tuning]
 
 
+# Bet3mel profile le kol cluster 3ashan ne3raf 3adad el bookings w el characteristics beta3to
 def profile_clusters(bookings, labels, algorithm, variant):
     profile = bookings.assign(cluster=labels).groupby("cluster").agg(
         bookings=("LeadTime", "size"),
@@ -40,6 +39,8 @@ def profile_clusters(bookings, labels, algorithm, variant):
     return profile.reset_index().assign(algorithm=algorithm, variant=variant)
 
 
+# Betgama3 el 6 models el saved w beta3mel el PCA plots w el dendrogram w el comparisons
+# Kaman betsaggel el cluster assignments w el profiles w el models ma3 ba3d
 def collect():
     keys = [f"{algorithm}_{variant}" for algorithm in TITLES for variant in ("baseline", "optimized")]
     runs = {key: joblib.load(ARTIFACTS / f"{key}.joblib") for key in keys}
@@ -102,6 +103,7 @@ def collect():
                 ARTIFACTS / "models.joblib")
 
 
+# Betsave el metrics w el tuning results w el assignments w el profiles fe JSON w CSV files
 def save_results(metadata, comparisons, searches, assignments, profiles):
     payload = {"protocol": metadata, "comparison": comparisons, "search": searches}
     (RESULTS / "results.json").write_text(
@@ -123,6 +125,7 @@ def save_results(metadata, comparisons, searches, assignments, profiles):
     )
 
 
+# Bet7added law hanrun el 6 models aw negama3 el saved results aw ne3redha bas
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
